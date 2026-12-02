@@ -798,5 +798,69 @@
   "popupChooseGroup": {
     "message": "Choose a group",
     "description": "Popup"
+  },
+  "managerBehavior": {
+    "message": "Behavior",
+    "description": "Manager menu item opening the behavior settings."
+  },
+  "behaviorTitle": {
+    "message": "Behavior",
+    "description": "Title of the behavior settings dialog."
+  },
+  "behaviorOrderHeading": {
+    "message": "Order",
+    "description": "Section heading in the behavior dialog."
+  },
+  "behaviorGroupsFirst": {
+    "message": "Keep groups before single tabs",
+    "description": "Switch label."
+  },
+  "behaviorGroupsFirstDesc": {
+    "message": "In every window, tab groups are moved in front of ungrouped tabs. The order of groups, of single tabs and of tabs within a group is kept, and pinned tabs stay where they are.",
+    "description": "Switch description."
+  },
+  "behaviorCollapseHeading": {
+    "message": "Collapse groups",
+    "description": "Section heading in the behavior dialog."
+  },
+  "behaviorCollapseAfterDelay": {
+    "message": "Collapse unused groups after a while",
+    "description": "Switch label."
+  },
+  "behaviorCollapseAfterDelayDesc": {
+    "message": "Groups you haven't been working in for the given time are collapsed.",
+    "description": "Switch description."
+  },
+  "behaviorDelaySeconds": {
+    "message": "Seconds until collapsing",
+    "description": "Label of the delay input."
+  },
+  "behaviorDelayHint": {
+    "message": "At least 30 seconds. The browser checks about every 30 seconds.",
+    "description": "Hint of the delay input."
+  },
+  "behaviorCollapseOnNewTab": {
+    "message": "Collapse groups when opening a new tab",
+    "description": "Switch label."
+  },
+  "behaviorCollapseOnNewTabDesc": {
+    "message": "Every group in the window is collapsed, except the one you're in.",
+    "description": "Switch description."
+  },
+  "behaviorCollapseOnSwitch": {
+    "message": "Keep only the current group open",
+    "description": "Switch label."
+  },
+  "behaviorCollapseOnSwitchDesc": {
+    "message": "When you switch to a tab inside a group, the other groups in that window are collapsed.",
+    "description": "Switch description."
+  },
+  "behaviorActiveNote": {
+    "message": "A group containing the active tab is never collapsed.",
+    "description": "Note in the behavior dialog."
+  },
+  "behaviorClose": {
+    "message": "Done",
+    "description": "Button closing the behavior dialog."
   }
 }

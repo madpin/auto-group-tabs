@@ -5,6 +5,7 @@ import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
 import Draggable from 'vuedraggable'
 
 import GroupCard from './components/Manager/GroupCard.vue'
+import BehaviorDialog from './components/Manager/BehaviorDialog.vue'
 import ImportOriginalDialog from './components/Manager/ImportOriginalDialog.vue'
 import WindowsPanel from './components/Manager/WindowsPanel.vue'
 import Snackbar from './components/Snackbar.vue'
@@ -420,6 +421,7 @@ function onPageDrop(event: DragEvent) {
 // ----- Hand-over from the original extension -----
 
 const showImportOriginal = ref(false)
+const showBehavior = ref(false)
 const activeOriginal = ref<chrome.management.ExtensionInfo>()
 const originalBannerDismissed = useStorage<boolean>(
   'managerOriginalBannerDismissed',
@@ -598,6 +600,12 @@ const shortcutHint = navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl+K'
                 @click="showImportOriginal = true"
               />
               <v-divider />
+              <v-list-item
+                prepend-icon="mdi-tune-variant"
+                class="behavior-item"
+                :title="msg.managerBehavior"
+                @click="showBehavior = true"
+              />
               <v-list-item
                 prepend-icon="mdi-arrow-collapse-vertical"
                 :title="msg.managerCollapseAll"
@@ -782,6 +790,8 @@ const shortcutHint = navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl+K'
         </aside>
       </div>
     </div>
+
+    <BehaviorDialog v-model="showBehavior" />
 
     <ImportOriginalDialog
       v-if="originalImportSupported && isExtensionWorker"

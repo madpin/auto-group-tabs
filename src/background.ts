@@ -16,8 +16,12 @@ import { GroupCreationTracker } from '@/util/group-creation-tracker'
 import { generateMatcherRegex } from '@/util/matcher-regex'
 import { GroupConfiguration, NonEmptyArray } from '@/util/types'
 import { when } from '@/util/when'
+import { sortAllWindows, startOrganizer } from './organizer'
 
 ignoreChromeRuntimeEvents.value = true
+
+// Listeners for ordering and collapsing tab groups (see settings)
+startOrganizer()
 
 const groupConfigurations = useGroupConfigurations()
 
@@ -498,6 +502,7 @@ async function groupAllAppropriateTabs() {
   }
 
   await isolateDedicatedGroups()
+  await sortAllWindows()
 }
 
 const justLoadedGroupConfigurations = tickResetRef(false)

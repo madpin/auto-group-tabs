@@ -802,5 +802,69 @@
   "popupChooseGroup": {
     "message": "Gruppe auswählen",
     "description": "Popup"
+  },
+  "managerBehavior": {
+    "message": "Verhalten",
+    "description": "Manager menu item opening the behavior settings."
+  },
+  "behaviorTitle": {
+    "message": "Verhalten",
+    "description": "Title of the behavior settings dialog."
+  },
+  "behaviorOrderHeading": {
+    "message": "Reihenfolge",
+    "description": "Section heading in the behavior dialog."
+  },
+  "behaviorGroupsFirst": {
+    "message": "Gruppen vor einzelnen Tabs halten",
+    "description": "Switch label."
+  },
+  "behaviorGroupsFirstDesc": {
+    "message": "In jedem Fenster stehen Tab-Gruppen vor Tabs ohne Gruppe. Die Reihenfolge der Gruppen, der einzelnen Tabs und der Tabs innerhalb einer Gruppe bleibt erhalten, angeheftete Tabs bleiben an ihrem Platz.",
+    "description": "Switch description."
+  },
+  "behaviorCollapseHeading": {
+    "message": "Gruppen einklappen",
+    "description": "Section heading in the behavior dialog."
+  },
+  "behaviorCollapseAfterDelay": {
+    "message": "Ungenutzte Gruppen nach einer Weile einklappen",
+    "description": "Switch label."
+  },
+  "behaviorCollapseAfterDelayDesc": {
+    "message": "Gruppen, in denen du die angegebene Zeit nicht gearbeitet hast, werden eingeklappt.",
+    "description": "Switch description."
+  },
+  "behaviorDelaySeconds": {
+    "message": "Sekunden bis zum Einklappen",
+    "description": "Label of the delay input."
+  },
+  "behaviorDelayHint": {
+    "message": "Mindestens 30 Sekunden. Der Browser prüft etwa alle 30 Sekunden.",
+    "description": "Hint of the delay input."
+  },
+  "behaviorCollapseOnNewTab": {
+    "message": "Gruppen beim Öffnen eines neuen Tabs einklappen",
+    "description": "Switch label."
+  },
+  "behaviorCollapseOnNewTabDesc": {
+    "message": "Alle Gruppen des Fensters werden eingeklappt, außer der, in der du dich befindest.",
+    "description": "Switch description."
+  },
+  "behaviorCollapseOnSwitch": {
+    "message": "Nur die aktuelle Gruppe offen halten",
+    "description": "Switch label."
+  },
+  "behaviorCollapseOnSwitchDesc": {
+    "message": "Wechselst du zu einem Tab in einer Gruppe, werden die anderen Gruppen dieses Fensters eingeklappt.",
+    "description": "Switch description."
+  },
+  "behaviorActiveNote": {
+    "message": "Eine Gruppe mit dem aktiven Tab wird nie eingeklappt.",
+    "description": "Note in the behavior dialog."
+  },
+  "behaviorClose": {
+    "message": "Fertig",
+    "description": "Button closing the behavior dialog."
   }
 }

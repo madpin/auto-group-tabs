@@ -67,6 +67,17 @@ The manager lives at its own address (`chrome-extension://<id>/manager.html`). O
   - **Merge** keeps a single instance of a group across windows.
   - **Own window** gives a group a window of its own, for example to keep reading away from work.
 
+### 🧭 Keep your tab strip tidy
+
+Open **Behavior** in the manager's ⋮ menu to switch these on or off. Each one is configurable and works across all normal windows.
+
+- **Groups before single tabs** (on by default): every tab group is moved in front of all ungrouped tabs. Pinned tabs stay where they are. The order of the groups, of the single tabs and of the tabs inside each group is kept, and no group is ever changed, only moved.
+- **Collapse unused groups after a while** (off by default): a group you haven't worked in for the chosen time (at least 30 seconds, default 2 minutes) is collapsed.
+- **Collapse groups when opening a new tab** (off by default): all other groups in that window fold away.
+- **Keep only the current group open** (off by default): switching to a tab in a group collapses the window's other groups.
+
+A group that holds the active tab is never collapsed.
+
 ### 🎯 Powerful patterns
 
 Use exact hosts, `*.subdomain` wildcards, wildcards anywhere in a host (`192.*`, `10.*.*.1`, `dev-*.example.com`), ports, paths, schemes, or full regular expressions. See [URL patterns](#url-patterns).
@@ -79,16 +90,18 @@ Use exact hosts, `*.subdomain` wildcards, wildcards anywhere in a host (`192.*`,
 
 ## Installation
 
+This extension is **not on the Chrome Web Store or Firefox Add-ons**. You install it yourself, either from a release or from source. Updating means installing the newer release again.
+
 ### From a release (easiest)
 
-1. Download `auto-group-tabs.chromium.zip` (Chrome, Edge, Brave, …) or `auto-group-tabs.gecko.zip` (Firefox) from the latest [GitHub release](../../releases). CI also attaches them to every build as artifacts.
+1. Download `auto-group-tabs.chromium.zip` (Chrome, Edge, Brave, …) or `auto-group-tabs.gecko.zip` (Firefox) from the latest [GitHub release](https://github.com/madpin/auto-group-tabs/releases). CI also attaches them to every build as artifacts.
 2. **Chrome / Chromium**:
    1. Unzip the file.
    2. Open `chrome://extensions`.
    3. Enable *Developer mode*.
    4. Click *Load unpacked* and pick the unzipped folder.
 
-   **Firefox**: open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on…* and pick the zip file.
+   **Firefox**: open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on…* and pick the zip file. The zip isn't signed, so Firefox removes the add-on when it quits and you have to load it again.
 3. Pin the extension and click it, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>, to open the manager. You can change the shortcut at `chrome://extensions/shortcuts`.
 
 ### From source
@@ -153,7 +166,7 @@ This project is built with [Vue](https://v3.vuejs.org/) and [Vite](https://vitej
 Clone this project:
 
 ```bash
-git clone https://github.com/loilo/auto-group-tabs.git
+git clone https://github.com/madpin/auto-group-tabs.git
 ```
 
 Step into the cloned folder and install [npm](https://www.npmjs.com/) dependencies:
@@ -214,7 +227,7 @@ Skim through the `package.json` to find what to run for your target browser. To 
 npm run deploy
 ```
 
-This will run all tests, create production builds for all supported browsers, and pack them into zip files ready for upload to the respective extension stores.
+This will run all tests, create production builds for all supported browsers, and pack them into `auto-group-tabs.{chromium,gecko}.zip`. This extension isn't published on any browser store. Pushing a version tag makes CI attach these zip files to a [GitHub release](https://github.com/madpin/auto-group-tabs/releases).
 
 ### Screenshots
 
