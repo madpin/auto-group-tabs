@@ -40,16 +40,21 @@ export function useLiveWindows({ debounce = 120 } = {}) {
     pending = false
 
     try {
-      const [allWindows, allGroups] = await Promise.all([
+      const [allWindows, allGroups, lastFocused] = await Promise.all([
         chrome.windows.getAll({ populate: true, windowTypes: ['normal'] }),
         chrome.tabGroups.query({}),
+        // More reliable than each window's `focused` flag, which can be set
+        // on several windows (e.g. when the browser itself is in background)
+        chrome.windows
+          .getLastFocused({ windowTypes: ['normal'] })
+          .catch(() => undefined),
       ])
 
       windows.value = allWindows
         .filter(window => typeof window.id === 'number')
         .map(window => ({
           id: window.id!,
-          focused: window.focused,
+          focused: lastFocused ? window.id === lastFocused.id : window.focused,
           incognito: window.incognito,
           tabs: window.tabs ?? [],
           groups: allGroups.filter(group => group.windowId === window.id),

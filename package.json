@@ -24,7 +24,8 @@
     "pack": "wireit",
     "pack:chromium": "wireit",
     "pack:gecko": "wireit",
-    "deploy": "wireit"
+    "deploy": "wireit",
+    "screenshots": "node scripts/screenshots.ts"
   },
   "wireit": {
     "dev": {

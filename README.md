@@ -1,35 +1,81 @@
+<div align="center">
+
+<img src="src/static/icons/icon128.png" width="96" height="96" alt="">
+
 # Auto-Group Tabs
 
-This is a browser extension for Google Chrome (and other Chromium browsers) and Firefox that lets you configure tab groups for certain URLs. Navigating to such a URL automatically adds the tab to its configured group, creating the group if it doesn't exist yet.
+**Your tabs, sorted automatically.**<br>
+Tell it which sites belong together, from `github.com` to `*.example.com` to every `192.*` device on your network. New tabs land in the right colorful tab group, in the right window.
+
+[![CI](https://github.com/madpin/auto-group-tabs/actions/workflows/ci.yml/badge.svg)](https://github.com/madpin/auto-group-tabs/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Chrome, Edge, Brave & Firefox](https://img.shields.io/badge/browsers-Chrome%20·%20Edge%20·%20Brave%20·%20Firefox-4285F4)
+
+[Install](#installation) · [Features](#features) · [URL patterns](#url-patterns) · [Moving over from the original](#moving-over-from-the-original-auto-group-tabs) · [Development](#development)
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/manager-dark.png">
+  <img src="docs/screenshots/manager-light.png" alt="The manager page: colorful group cards with their URL patterns, a URL tester, and the live open windows panel with tab groups">
+</picture>
+
+## Save a site in three clicks
+
+Click the toolbar icon on any page and pick **which pages**, **which group**, then press <kbd>Enter</kbd>.
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/screenshots/popup-network.png" alt="Popup on 192.168.1.42 with the 'Every 192.* address' scope and the Home network group selected"></td>
+    <td width="33%" valign="top"><img src="docs/screenshots/popup-new-group.png" alt="Popup in dark mode creating a new pink group named Research inline"></td>
+    <td width="33%" valign="top"><img src="docs/screenshots/popup-done.png" alt="Success state: 192.* added to Home network, with undo"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Smart scopes.</b> For a site: the site, its whole domain, a section or one page. For an IP address: this device, this network, or every <code>192.*</code> address. Each scope shows how many open tabs it would catch.</td>
+    <td valign="top"><b>Groups at a glance.</b> Pick one of your groups, or create one right there with a title and color. The tab's current group is suggested first.</td>
+    <td valign="top"><b>Done, or undone.</b> The tab is grouped right away. Undo with one click, or jump to the group in the manager.</td>
+  </tr>
+</table>
 
 ## Features
 
-- **Full-page manager**: one page with its own address (`chrome-extension://<id>/manager.html`) to manage all groups. Open it from the toolbar popup ("More options"), from the extension's *Options*, or with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>.
-- **Colorful group cards**: rename a group inline, pick one of the browser's tab group colors, and see how many open tabs each group and pattern matches right now.
-- **Drag and drop**
-  - Drag cards by their handle to change priority. Groups are checked from first to last and the first match wins.
-  - Drag patterns from one group to another.
-  - Drag a tab from the *Open windows* panel onto a group to add its address.
-  - Drag a tab group onto another window, or onto the "new window" drop zone, to move it there.
-- **Multi-window**
-  - The *Open windows* panel shows every window with its tab groups and tabs.
-  - Move groups between windows or into a new window, or gather all of a rule's tabs in one place.
-  - Per group:
-    - *Merge* keeps a single instance of the group across windows.
-    - *Own window* keeps the group's tabs together in a window of their own.
-- **Powerful patterns**: exact hosts, `*.subdomain` wildcards, wildcards anywhere in a host (e.g. `192.*` for your internal network sites), ports, paths, schemes, and full regular expressions.
-- **Presets** for common cases: local network (`192.168.*`, `10.*`, `172.16–31.*`), any `192.*` address, localhost, local domains (`*.local`, `*.lan`, …) and browser pages. There are also suggestions from your open tabs.
-- **URL tester**: type any URL to see which group it lands in and which pattern matched.
-- **Search**: press <kbd>/</kbd> or <kbd>⌘/Ctrl</kbd>+<kbd>K</kbd> to search groups and patterns. Press <kbd>N</kbd> to create a new group.
-- **Import / export** your configuration as JSON, either replacing the current groups or adding to them.
-- **Import from the original Auto-Group Tabs**: a guided hand-over. It finds the original, opens its export, merges its groups into yours and disables it afterwards (see below).
-- **Toolbar popup** to save the current site in a few clicks:
-  1. Pick the scope. For a site that's the site itself, all of its domain, a section or the exact page. For an IP address it's this device, this network, or every address with the same first part (e.g. `192.*`). Or type a custom pattern.
-  2. Pick a group, or create one inline (title + color).
-  3. Press <kbd>Enter</kbd>.
+### 🗂️ One page to manage everything
 
-  It also shows which group the page is currently in and how many open tabs each scope would catch. It warns when a higher-priority group still wins, and it offers undo.
-- **Light & dark mode**, English and German.
+The manager lives at its own address (`chrome-extension://<id>/manager.html`). Open it with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>, from the popup, or from the extension's options.
+
+- **Colorful group cards**: rename inline and pick one of the browser's nine tab group colors. Live counters show how many open tabs each group and pattern matches.
+- **URL tester**: type any address to see which group it lands in, and why.
+- **Search** with <kbd>/</kbd> or <kbd>⌘/Ctrl</kbd>+<kbd>K</kbd>. Press <kbd>N</kbd> for a new group. Collapse cards you don't need right now.
+- **Presets**: local network (`192.168.*`, `10.*`, `172.16–31.*`), any `192.*` address, localhost, local domains (`*.local`, `*.lan`, …) and browser pages. There are also suggestions from your open tabs.
+- **Import / export** as JSON, merging with or replacing your groups.
+- **Coming from the original Auto-Group Tabs?** A guided assistant brings its groups over and switches it off. See [below](#moving-over-from-the-original-auto-group-tabs).
+
+### 🖱️ Drag and drop everywhere
+
+- Drag **cards** to change priority. Groups are checked top to bottom and the first match wins.
+- Drag **patterns** from one group to another.
+- Drag a **tab** from the windows panel onto a group to add its address.
+- Drag a **tab group** onto another window, or onto *new window*, to move it.
+
+### 🪟 Multi-window
+
+- The **Open windows** panel shows every window with its tab groups and tabs. Click a tab to jump to it.
+- Move tab groups between windows, or gather all of a group's tabs into the current or a new window.
+- Per-group window options:
+  - **Merge** keeps a single instance of a group across windows.
+  - **Own window** gives a group a window of its own, for example to keep reading away from work.
+
+### 🎯 Powerful patterns
+
+Use exact hosts, `*.subdomain` wildcards, wildcards anywhere in a host (`192.*`, `10.*.*.1`, `dev-*.example.com`), ports, paths, schemes, or full regular expressions. See [URL patterns](#url-patterns).
+
+### ⚡ Fast and private
+
+- No servers, no tracking. Your rules live in your browser's synced extension storage.
+- Matches are cached and only changed tabs are re-checked, so even hundreds of tabs stay snappy.
+- Light & dark mode, English & German.
 
 ## Installation
 
@@ -170,8 +216,16 @@ npm run deploy
 
 This will run all tests, create production builds for all supported browsers, and pack them into zip files ready for upload to the respective extension stores.
 
-### Contributing
+### Screenshots
 
-Contributions to this project are welcome, but to spare everyone involved some time: Please open an issue first to discuss your ideas before you start working on them.
+The README screenshots are generated from the real extension with demo data:
 
-Pull requests without an issue used to be a grounds for discussion, just because of the amount of time already invested. But since due to AI, contributions have become a commodity for many, I view unsolicited pull requests as noise pollution and will close them without review.
+```bash
+npm run build && npm run screenshots
+```
+
+## Credits
+
+This is a fork of [**loilo/auto-group-tabs**](https://github.com/loilo/auto-group-tabs) by [Florian Reuschel](https://github.com/loilo), who built the original extension, its grouping engine and its options UI. This fork adds the manager page, the redesigned popup, host wildcards, multi-window features and the hand-over from the original. It is released under the same [MIT license](LICENSE).
+
+Issues and ideas for this fork are welcome in [madpin/auto-group-tabs](https://github.com/madpin/auto-group-tabs/issues). For the original extension, please follow [its contribution guidelines](https://github.com/loilo/auto-group-tabs#contributing). Its author asks for an issue before any pull request.

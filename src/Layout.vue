@@ -72,7 +72,8 @@
   --v-medium-emphasis-opacity: 1;
 }
 
-.v-btn {
+/* Doubled class to win over Vuetify's styles regardless of load order */
+.v-btn.v-btn {
   text-transform: none;
   letter-spacing: 0;
 
