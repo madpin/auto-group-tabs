@@ -43,7 +43,7 @@ async function loadCurrentTab() {
 
   if (!isExtensionWorker) {
     // Development: simulate the current tab via ?url=
-    const url = params.get('url') ?? 'https://github.com/loilo/auto-group-tabs'
+    const url = params.get('url') ?? 'https://github.com/madpin/auto-group-tabs'
     tab.value = { url, title: params.get('title') ?? url }
     return
   }
