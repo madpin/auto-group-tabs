@@ -811,33 +811,6 @@ const shortcutHint = navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl+K'
   </Layout>
 </template>
 
-<style>
-/* Global resets shared with the other entry points */
-:where(*),
-:where(*)::before,
-:where(*)::after {
-  box-sizing: border-box;
-}
-
-:where(button, input:not([type='checkbox'], [type='radio'], [type='range'])) {
-  margin: 0;
-  padding: 0;
-  border: none;
-  font: inherit;
-  letter-spacing: inherit;
-  background: none;
-  color: inherit;
-}
-
-:where(button) {
-  cursor: pointer;
-}
-
-.v-btn {
-  text-transform: none;
-  letter-spacing: 0;
-}
-</style>
 
 <style scoped>
 .manager {

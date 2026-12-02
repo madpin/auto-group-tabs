@@ -23,7 +23,12 @@ This is a browser extension for Google Chrome (and other Chromium browsers) and 
 - **Search**: press <kbd>/</kbd> or <kbd>⌘/Ctrl</kbd>+<kbd>K</kbd> to search groups and patterns. Press <kbd>N</kbd> to create a new group.
 - **Import / export** your configuration as JSON, either replacing the current groups or adding to them.
 - **Import from the original Auto-Group Tabs**: a guided hand-over. It finds the original, opens its export, merges its groups into yours and disables it afterwards (see below).
-- **Popup** for quickly adding the current tab's address to a group.
+- **Toolbar popup** to save the current site in a few clicks:
+  1. Pick the scope. For a site that's the site itself, all of its domain, a section or the exact page. For an IP address it's this device, this network, or every address with the same first part (e.g. `192.*`). Or type a custom pattern.
+  2. Pick a group, or create one inline (title + color).
+  3. Press <kbd>Enter</kbd>.
+
+  It also shows which group the page is currently in and how many open tabs each scope would catch. It warns when a higher-priority group still wins, and it offers undo.
 - **Light & dark mode**, English and German.
 
 ## Installation

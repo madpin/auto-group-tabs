@@ -207,10 +207,6 @@
     "message": "Neuzuweisung",
     "description": "Name of the reassign section"
   },
-  "suggestionTitle": {
-    "message": "Suggestions",
-    "description": "Suggestions title for matcher patterns"
-  },
   "derivedNameChromePage": {
     "message": "Chrome Page",
     "description": "Description of a generic Chrome-specific page"
@@ -302,42 +298,6 @@
   "derivedNameGenericExactUrl": {
     "message": "This exact URL",
     "description": "Description of an exact URL"
-  },
-  "popupHeadline": {
-    "message": "Add Grouping Patterns",
-    "description": "Main headline in a popup"
-  },
-  "popupSelectLabel": {
-    "message": "Select group configuration",
-    "description": "Main headline in a popup"
-  },
-  "popupAddLink": {
-    "message": "Add another pattern",
-    "description": "Add pattern button in a popup"
-  },
-  "popupCreateGroup": {
-    "message": "Create group",
-    "description": "Create Group item in the popup menu select"
-  },
-  "popupSaveButton": {
-    "message": "Save new patterns",
-    "description": "Save button for new URL patterns item in a popup"
-  },
-  "popupSavedMessage": {
-    "message": "Patterns have been saved",
-    "description": "Message when new patterns have been saved in a popup"
-  },
-  "popupMoreOptions": {
-    "message": "More options",
-    "description": "Button to go to options page from a popup"
-  },
-  "popupEditCurrentGroup": {
-    "message": "Show all rules for",
-    "description": "Edit existing tab group configuration button from a popup"
-  },
-  "popupAddCurrentGroup": {
-    "message": "Create configuration for",
-    "description": "Add tab group configuration button from a popup"
   },
   "checkboxDedicatedWindow": {
     "message": "Own window",
@@ -726,5 +686,117 @@
   "originalBannerDismiss": {
     "message": "Dismiss",
     "description": "Import from the original extension"
+  },
+  "popupScopeDevice": {
+    "message": "Only this device",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSite": {
+    "message": "This site",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeDomain": {
+    "message": "All of %s",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSubdomains": {
+    "message": "This site and its subdomains",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSection": {
+    "message": "Only the %s section",
+    "description": "Popup pattern scope"
+  },
+  "popupScopePage": {
+    "message": "Only this exact page",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkLocal": {
+    "message": "Devices on this network",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkWide": {
+    "message": "Wider network range",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkAll": {
+    "message": "Every %s address",
+    "description": "Popup pattern scope"
+  },
+  "popupOpenManager": {
+    "message": "Open the manager (Alt+Shift+G)",
+    "description": "Popup"
+  },
+  "popupCurrentlyIn": {
+    "message": "Grouped in",
+    "description": "Popup"
+  },
+  "popupWhichPages": {
+    "message": "Which pages?",
+    "description": "Popup"
+  },
+  "popupOpenTabsMatched": {
+    "message": "Open tabs this would group",
+    "description": "Popup"
+  },
+  "popupCustomPattern": {
+    "message": "Custom pattern, e.g. 192.168.*",
+    "description": "Popup"
+  },
+  "popupWhichGroup": {
+    "message": "Into which group?",
+    "description": "Popup"
+  },
+  "popupThisTabGroup": {
+    "message": "this tab's group",
+    "description": "Popup"
+  },
+  "popupNewGroup": {
+    "message": "New group",
+    "description": "Popup"
+  },
+  "popupAlreadyIn": {
+    "message": "Already in “%s”, it will be moved.",
+    "description": "Popup"
+  },
+  "popupAlreadyAdded": {
+    "message": "Already in this group",
+    "description": "Popup"
+  },
+  "popupCreateAndAdd": {
+    "message": "Create “%s” and add",
+    "description": "Popup"
+  },
+  "popupMoveTo": {
+    "message": "Move to “%s”",
+    "description": "Popup"
+  },
+  "popupAddTo": {
+    "message": "Add to “%s”",
+    "description": "Popup"
+  },
+  "popupAddedTo": {
+    "message": "added to",
+    "description": "Popup"
+  },
+  "popupShadowed": {
+    "message": "This page still matches “%s” first, as that group has a higher priority. Reorder groups in the manager.",
+    "description": "Popup"
+  },
+  "popupEditInManager": {
+    "message": "Edit in manager",
+    "description": "Popup"
+  },
+  "popupMoreScopes": {
+    "message": "%d more options or a custom pattern",
+    "description": "Popup"
+  },
+  "popupCustomScope": {
+    "message": "Custom pattern",
+    "description": "Popup"
+  },
+  "popupChooseGroup": {
+    "message": "Choose a group",
+    "description": "Popup"
   }
 }

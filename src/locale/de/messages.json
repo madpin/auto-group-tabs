@@ -203,10 +203,6 @@
     "message": "Die Erweiterung scheint nicht zu reagieren oder neue Regeln nicht anzuwenden? Klicke hier.",
     "description": "Subtitle of the force reload section"
   },
-  "suggestionTitle": {
-    "message": "Vorschläge",
-    "description": "Suggestions title for matcher patterns"
-  },
   "derivedNameChromePage": {
     "message": "Chrome-Seite",
     "description": "Description of a generic Chrome-specific page"
@@ -298,42 +294,6 @@
   "derivedNameGenericExactUrl": {
     "message": "Genau diese URL",
     "description": "Description of an exact URL"
-  },
-  "popupHeadline": {
-    "message": "URL-Muster anlegen",
-    "description": "Main headline in a popup"
-  },
-  "popupSelectLabel": {
-    "message": "Konfigurierte Gruppe auswählen",
-    "description": "Main headline in a popup"
-  },
-  "popupAddLink": {
-    "message": "Weiteres URL-Muster hinzufügen",
-    "description": "Add pattern button in a popup"
-  },
-  "popupCreateGroup": {
-    "message": "Neue Gruppe",
-    "description": "Create Group item in the popup menu select"
-  },
-  "popupSaveButton": {
-    "message": "Neue Muster speichern",
-    "description": "Save button for new URL patterns item in a popup"
-  },
-  "popupSavedMessage": {
-    "message": "URL-Muster wurden gespeichert",
-    "description": "Message when new patterns have been saved in a popup"
-  },
-  "popupMoreOptions": {
-    "message": "Weitere Optionen",
-    "description": "Button to go to options page from a popup"
-  },
-  "popupEditCurrentGroup": {
-    "message": "Alle Regeln für",
-    "description": "Edit existing tab group configuration button from a popup"
-  },
-  "popupAddCurrentGroup": {
-    "message": "Konfiguration erstellen für",
-    "description": "Add tab group configuration button from a popup"
   },
   "checkboxDedicatedWindow": {
     "message": "Eigenes Fenster",
@@ -730,5 +690,117 @@
   "originalBannerDismiss": {
     "message": "Ausblenden",
     "description": "Import from the original extension"
+  },
+  "popupScopeDevice": {
+    "message": "Nur dieses Gerät",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSite": {
+    "message": "Diese Seite",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeDomain": {
+    "message": "Ganz %s",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSubdomains": {
+    "message": "Diese Seite und ihre Subdomains",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSection": {
+    "message": "Nur der Bereich %s",
+    "description": "Popup pattern scope"
+  },
+  "popupScopePage": {
+    "message": "Nur genau diese Seite",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkLocal": {
+    "message": "Geräte in diesem Netzwerk",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkWide": {
+    "message": "Größerer Netzwerkbereich",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkAll": {
+    "message": "Jede %s-Adresse",
+    "description": "Popup pattern scope"
+  },
+  "popupOpenManager": {
+    "message": "Verwaltung öffnen (Alt+Umschalt+G)",
+    "description": "Popup"
+  },
+  "popupCurrentlyIn": {
+    "message": "Gruppiert in",
+    "description": "Popup"
+  },
+  "popupWhichPages": {
+    "message": "Welche Seiten?",
+    "description": "Popup"
+  },
+  "popupOpenTabsMatched": {
+    "message": "Offene Tabs, die damit gruppiert würden",
+    "description": "Popup"
+  },
+  "popupCustomPattern": {
+    "message": "Eigenes Muster, z.B. 192.168.*",
+    "description": "Popup"
+  },
+  "popupWhichGroup": {
+    "message": "In welche Gruppe?",
+    "description": "Popup"
+  },
+  "popupThisTabGroup": {
+    "message": "Gruppe dieses Tabs",
+    "description": "Popup"
+  },
+  "popupNewGroup": {
+    "message": "Neue Gruppe",
+    "description": "Popup"
+  },
+  "popupAlreadyIn": {
+    "message": "Bereits in „%s“, wird verschoben.",
+    "description": "Popup"
+  },
+  "popupAlreadyAdded": {
+    "message": "Bereits in dieser Gruppe",
+    "description": "Popup"
+  },
+  "popupCreateAndAdd": {
+    "message": "„%s“ erstellen und hinzufügen",
+    "description": "Popup"
+  },
+  "popupMoveTo": {
+    "message": "Nach „%s“ verschieben",
+    "description": "Popup"
+  },
+  "popupAddTo": {
+    "message": "Zu „%s“ hinzufügen",
+    "description": "Popup"
+  },
+  "popupAddedTo": {
+    "message": "hinzugefügt zu",
+    "description": "Popup"
+  },
+  "popupShadowed": {
+    "message": "Diese Seite passt weiterhin zuerst zu „%s“, da diese Gruppe eine höhere Priorität hat. Ändere die Reihenfolge in der Verwaltung.",
+    "description": "Popup"
+  },
+  "popupEditInManager": {
+    "message": "In Verwaltung bearbeiten",
+    "description": "Popup"
+  },
+  "popupMoreScopes": {
+    "message": "%d weitere Optionen oder eigenes Muster",
+    "description": "Popup"
+  },
+  "popupCustomScope": {
+    "message": "Eigenes Muster",
+    "description": "Popup"
+  },
+  "popupChooseGroup": {
+    "message": "Gruppe auswählen",
+    "description": "Popup"
   }
 }
