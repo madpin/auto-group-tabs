@@ -1,11 +1,9 @@
-import { createApp } from 'vue'
+import { type Component, createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createVuetify } from 'vuetify'
 import i18n from './setup/i18n'
 import colorNames from './setup/color-names'
 
-import Options from './Options.vue'
-import Popup from './Popup.vue'
 
 import { RawTranslation, Translation } from './util/types'
 import { isExtensionWorker } from './util/helpers'
@@ -27,16 +25,19 @@ async function main() {
     Object.entries(rawMessages).map(([key, { message }]) => [key, message]),
   ) as Translation
 
-  const context = new URL(location.href).searchParams.get('context')
-  let appComponent: any
-  switch (context) {
-    case 'popup':
-      appComponent = Popup
-      break
-
-    default:
-      appComponent = Options
-      break
+  const context = location.pathname.endsWith('/manager.html')
+    ? 'manager'
+    : new URL(location.href).searchParams.get('context')
+  // Load only the code of the requested entry point to keep the popup snappy.
+  // Note: keep these as separate statements, rolldown-vite attaches the CSS
+  // preloads of only one branch when dynamic imports are combined in a ternary.
+  let appComponent: Component
+  if (context === 'popup') {
+    appComponent = (await import('./Popup.vue')).default
+  } else if (context === 'manager') {
+    appComponent = (await import('./Manager.vue')).default
+  } else {
+    appComponent = (await import('./Options.vue')).default
   }
 
   const pinia = createPinia()

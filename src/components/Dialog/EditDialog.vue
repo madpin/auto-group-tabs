@@ -38,6 +38,7 @@ const props = withDefaults(
     options: () => ({
       strict: false,
       merge: false,
+      dedicatedWindow: false,
     }),
   },
 )
@@ -64,6 +65,7 @@ const editTitleLazy = ref(editTitle.value)
 const editColor = ref(props.color)
 const editStrict = ref(props.options.strict)
 const editMerge = ref(props.options.merge)
+const editDedicatedWindow = ref(props.options.dedicatedWindow ?? false)
 const editFieldBlurred = ref(false)
 
 const colorMenu = ref()
@@ -88,6 +90,7 @@ watch(
     editColor.value = props.color
     editStrict.value = props.options.strict
     editMerge.value = props.options.merge
+    editDedicatedWindow.value = props.options.dedicatedWindow ?? false
     editFieldBlurred.value = false
 
     await nextTick()
@@ -139,6 +142,7 @@ function save(event: KeyboardEvent) {
   emit('save', editTitle.value, editColor.value, {
     strict: editStrict.value,
     merge: editMerge.value,
+    dedicatedWindow: editDedicatedWindow.value,
   })
   show.value = false
 }
@@ -222,6 +226,21 @@ function remove() {
               {{ msg.checkboxMerge }}
               <template #secondary>
                 {{ msg.checkboxMergeDescription }}
+              </template>
+            </LabelText>
+          </ToggleLabel>
+        </CardSection>
+
+        <CardSection ghost tight collapse seamless class="radio-container">
+          <v-checkbox
+            id="edit-dialog-dedicated-window"
+            v-model="editDedicatedWindow"
+          />
+          <ToggleLabel for="edit-dialog-dedicated-window">
+            <LabelText>
+              {{ msg.checkboxDedicatedWindow }}
+              <template #secondary>
+                {{ msg.checkboxDedicatedWindowDescription }}
               </template>
             </LabelText>
           </ToggleLabel>

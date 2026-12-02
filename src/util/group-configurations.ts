@@ -2,7 +2,14 @@ import { toRawDeep } from '@/composables'
 import * as lzma from '@/util/lzma'
 import * as conflictManager from './conflict-manager'
 import { writeStorage } from './storage'
-import { GroupConfiguration } from './types'
+import { GroupConfiguration, SaveOptions } from './types'
+
+/**
+ * Default options for newly created group configurations
+ */
+export function defaultSaveOptions(): SaveOptions {
+  return { strict: false, merge: false, dedicatedWindow: false }
+}
 
 /**
  * Save configured groups to storage
@@ -49,4 +56,42 @@ export function createGroupConfigurationMatcher(
 ) {
   return (tabGroup: Partial<Pick<GroupConfiguration, 'title' | 'color'>>) =>
     tabGroup.title === group.title && tabGroup.color === group.color
+}
+
+/**
+ * Merge imported group configurations into existing ones.
+ * Groups with the same title & color are combined (their patterns are united),
+ * all others are appended with fresh IDs so they can never clash.
+ */
+export function mergeGroupConfigurations(
+  existing: GroupConfiguration[],
+  incoming: GroupConfiguration[],
+): { groups: GroupConfiguration[]; added: number; merged: number } {
+  const groups: GroupConfiguration[] = JSON.parse(JSON.stringify(existing))
+  let added = 0
+  let merged = 0
+
+  for (const group of incoming) {
+    const title = conflictManager.withoutMarker(group.title)
+    const target = groups.find(
+      candidate =>
+        conflictManager.withoutMarker(candidate.title) === title &&
+        candidate.color === group.color,
+    )
+
+    if (target) {
+      const before = target.matchers.length
+      target.matchers = [...new Set([...target.matchers, ...group.matchers])]
+      if (target.matchers.length > before) merged++
+    } else {
+      groups.push({
+        ...JSON.parse(JSON.stringify(group)),
+        title,
+        id: crypto.randomUUID(),
+      })
+      added++
+    }
+  }
+
+  return { groups, added, merged }
 }

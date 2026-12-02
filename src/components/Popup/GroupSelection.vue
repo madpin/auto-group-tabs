@@ -11,6 +11,7 @@ import {
 } from '@/composables'
 import {
   createGroupConfigurationMatcher,
+  defaultSaveOptions,
   saveGroupConfigurations,
 } from '@/util/group-configurations'
 import { isExtensionWorker } from '@/util/helpers'
@@ -89,7 +90,7 @@ async function addFromCurrent() {
       title: tabGroup.value!.title ?? '',
       color: tabGroup.value!.color,
       matchers: [],
-      options: { strict: false, merge: false },
+      options: defaultSaveOptions(),
     },
   ])
   await groupsChanged

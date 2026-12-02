@@ -8,7 +8,10 @@ import Snackbar from './components/Snackbar.vue'
 import SlideVertical from './components/Util/SlideVertical.vue'
 
 import { useGroupConfigurations, useStorage } from '@/composables'
-import { saveGroupConfigurations } from '@/util/group-configurations'
+import {
+  defaultSaveOptions,
+  saveGroupConfigurations,
+} from '@/util/group-configurations'
 import { isExtensionWorker, matcherPattern } from '@/util/helpers'
 import { SaveOptions } from '@/util/types'
 import { computed, onMounted, ref, watch } from 'vue'
@@ -130,7 +133,7 @@ async function createFromCurrentGroup(
       title,
       color,
       matchers: [],
-      options: { strict: false, merge: false },
+      options: defaultSaveOptions(),
     },
   ])
 

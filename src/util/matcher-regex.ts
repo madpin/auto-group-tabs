@@ -7,6 +7,12 @@ import {
 } from '@/util/helpers'
 
 /**
+ * What an asterisk inside a hostname expands to: anything except
+ * characters that would leave the host part of the URL
+ */
+const HOST_WILDCARD = '[^/:?#]*'
+
+/**
  * Replace asterisks in a regex string
  */
 function generatePatternString(string: string, asteriskReplacement: string) {
@@ -49,15 +55,18 @@ export function generateMatcherRegex(matcher: string): RegExp {
   if (simpleScheme) {
     hostPattern = ''
   } else if (typeof host === 'string') {
-    // Three possible formats: *, *.host, host
+    // Possible formats: *, *.host, host, and hosts with inner/trailing
+    // wildcards like 192.168.*, 10.*.*.1 or dev-*.example.com
     if (host === '*') {
       hostPattern = '[^/]+'
     } else if (host.startsWith('*.')) {
-      // Format: *.host
-      hostPattern = generatePatternString(`*${host.slice(2)}`, '(?:[^/]+\\.)?')
+      // Format: *.host (optionally with more wildcards in the remainder)
+      hostPattern =
+        '(?:[^/]+\\.)?' + generatePatternString(host.slice(2), HOST_WILDCARD)
     } else {
-      // Format: host
-      hostPattern = sanitizeRegex(host)
+      // Format: host (any asterisk matches within the host, never across
+      // the port separator or into the path)
+      hostPattern = generatePatternString(host, HOST_WILDCARD)
     }
 
     // Add port wildcard

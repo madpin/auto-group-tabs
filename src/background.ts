@@ -38,25 +38,6 @@ const augmentedGroupConfigurations = computed(() =>
   })),
 )
 
-const chromeTabsByGroupConfiguration = computed(() => {
-  const tabsByGroups = new Map<GroupConfiguration, chrome.tabs.Tab[]>()
-  const tabs = chromeState.tabs.items.value
-
-  for (const tab of tabs) {
-    const group = getGroupConfigurationForTab(tab)
-    if (!group) continue
-
-    if (tabsByGroups.has(group)) {
-      tabsByGroups.get(group)!.push(tab)
-    } else {
-      const groupTabs = [tab]
-      tabsByGroups.set(group, groupTabs)
-    }
-  }
-
-  return tabsByGroups
-})
-
 /**
  * { [string: windowId]: Map<GroupConfiguration, chrome.tabs.Tab[]> }
  */
@@ -113,18 +94,165 @@ function getGroupConfigurationForTab(tab: chrome.tabs.Tab) {
     return
   }
 
-  // Iterate tab group configurations
-  let groupIndex = 0
-  for (const group of augmentedGroupConfigurations.value) {
-    for (const matcher of group.matchers) {
-      if (matcher.test(tab.url))
-        return groupConfigurations.data.value[groupIndex]
-    }
-    groupIndex++
+  const groupIndex = getGroupIndexForUrl(tab.url)
+  return groupIndex === -1 ? undefined : groupConfigurations.data.value[groupIndex]
+}
+
+// Matching URLs against all configured patterns is the hottest path of the
+// extension (it runs for every tab on every relevant change), so results are
+// memoized per URL. The cache is invalidated whenever the configuration changes.
+const MATCH_CACHE_LIMIT = 5_000
+const matchCache = new Map<string, number>()
+let matchCacheSource: unknown
+
+function getGroupIndexForUrl(url: string) {
+  const groups = augmentedGroupConfigurations.value
+  if (matchCacheSource !== groups || matchCache.size > MATCH_CACHE_LIMIT) {
+    matchCache.clear()
+    matchCacheSource = groups
   }
 
-  // No matching group found
-  return
+  const cached = matchCache.get(url)
+  if (cached !== undefined) return cached
+
+  let result = -1
+  search: for (let index = 0; index < groups.length; index++) {
+    for (const matcher of groups[index].matchers) {
+      if (matcher.test(url)) {
+        result = index
+        break search
+      }
+    }
+  }
+
+  matchCache.set(url, result)
+  return result
+}
+
+/**
+ * Pseudo window IDs used to track creation of dedicated-window groups,
+ * which are not bound to a specific source window
+ */
+const DEDICATED_WINDOW_KEY = -1
+const DEDICATED_INCOGNITO_WINDOW_KEY = -2
+
+function isIncognitoWindow(windowId: number | undefined) {
+  return (
+    chromeState.windows.items.value.find(window => window.id === windowId)
+      ?.incognito ?? false
+  )
+}
+
+/**
+ * Find an existing Chrome tab group for a configuration, either in the given
+ * window or (if allowed) in any window with the same incognito state
+ */
+function findTabGroup(
+  group: GroupConfiguration,
+  windowId: number,
+  acrossWindows: boolean,
+) {
+  const predicate = createGroupConfigurationMatcher(group)
+
+  if (!acrossWindows) {
+    return chromeState.tabGroupsByWindowId.value[windowId]?.find(predicate)
+  }
+
+  const incognito = isIncognitoWindow(windowId)
+  const candidates = chromeState.tabGroups.items.value.filter(
+    tabGroup =>
+      predicate(tabGroup) && isIncognitoWindow(tabGroup.windowId) === incognito,
+  )
+
+  // Dedicated-window groups prefer an instance that already has a window
+  // to itself. Otherwise, use one canonical instance so that duplicates in
+  // several windows are consolidated.
+  if (group.options.dedicatedWindow) {
+    const isolated = candidates.find(tabGroup =>
+      isWindowExclusiveTo(tabGroup.windowId, tabGroup.id),
+    )
+    if (isolated) return isolated
+  }
+
+  return candidates[0]
+}
+
+/**
+ * Check whether all (non-pinned) tabs of a window belong to the given tab group
+ */
+function isWindowExclusiveTo(windowId: number, tabGroupId: number) {
+  return (chromeState.tabsByWindowId.value[windowId] ?? []).every(
+    tab => tab.pinned || tab.groupId === tabGroupId,
+  )
+}
+
+/**
+ * Move groups configured to live in their own window out of shared windows.
+ *
+ * This only runs on full regroups (startup, configuration changes, manual
+ * regroup) and deliberately not on individual tab updates, as otherwise each
+ * unrelated tab the user opens in a dedicated window would move the group.
+ */
+async function isolateDedicatedGroups() {
+  const dedicatedGroups = groupConfigurations.data.value.filter(
+    group => group.options.dedicatedWindow,
+  )
+  if (dedicatedGroups.length === 0) return
+
+  // Query fresh data, the reactive state may lag behind preceding moves
+  const [tabGroups, tabs] = await Promise.all([
+    chrome.tabGroups.query({}),
+    chrome.tabs.query({ windowType: 'normal' }),
+  ])
+
+  for (const group of dedicatedGroups) {
+    const predicate = createGroupConfigurationMatcher(group)
+
+    for (const tabGroup of tabGroups.filter(predicate)) {
+      const sharesWindow = tabs.some(
+        tab =>
+          tab.windowId === tabGroup.windowId &&
+          !tab.pinned &&
+          tab.groupId !== tabGroup.id,
+      )
+      if (!sharesWindow) continue
+
+      console.debug(
+        'Moving tab group %o (%o) into a dedicated window',
+        tabGroup.id,
+        group.title,
+      )
+
+      try {
+        // Windows cannot be created empty, start with a placeholder tab
+        const newWindow = await chrome.windows.create({
+          focused: false,
+          incognito: isIncognitoWindow(tabGroup.windowId),
+        })
+        const placeholderIds = (newWindow?.tabs ?? []).flatMap(
+          tab => tab.id ?? [],
+        )
+        await chrome.tabGroups.move(tabGroup.id, {
+          windowId: newWindow!.id!,
+          index: -1,
+        })
+        if (placeholderIds.length > 0) await chrome.tabs.remove(placeholderIds)
+      } catch (error) {
+        console.error('Could not move tab group into its own window:', error)
+      }
+    }
+  }
+}
+
+/**
+ * Check whether a window consists of nothing but the given tabs
+ * (pinned tabs are ignored as they are never grouped)
+ */
+function windowConsistsOf(windowId: number, tabIds: number[]) {
+  const windowTabs = (chromeState.tabsByWindowId.value[windowId] ?? []).filter(
+    tab => !tab.pinned,
+  )
+  return windowTabs.every(tab => tabIds.includes(tab.id!))
 }
 
 const groupCreationTracker = new GroupCreationTracker()
@@ -144,71 +272,86 @@ async function assignTabsToGroup(
 
   const windowId = tabs[0].windowId
 
-  const tabGroupPredicate = createGroupConfigurationMatcher(group)
-
-  // Get existing tab groups that match the configured group
-  const targetTabGroupInSameWindow =
-    chromeState.tabGroupsByWindowId.value[windowId]?.find(tabGroupPredicate)
-  const targetTabGroup =
-    chromeState.tabGroups.items.value.find(tabGroupPredicate)
-
-  // Before attempting a merge: Check whether the source and target windows are compatible to move tabs between them
-  let shouldMerge = false
-  if (group.options.merge) {
-    const sourceWindow = chromeState.windows.items.value.find(
-      window => window.id === windowId,
-    )
-    const targetWindow = chromeState.windows.items.value.find(
-      window => window.id === targetTabGroup?.windowId,
-    )
-    const canMerge = sourceWindow?.incognito === targetWindow?.incognito
-    shouldMerge = canMerge
-  }
-
-  const tabGroup = shouldMerge ? targetTabGroup : targetTabGroupInSameWindow
-  const tabGroupId = tabGroup?.id
+  // Groups configured to merge or to live in a dedicated window are
+  // looked up across all windows (with the same incognito state)
+  const acrossWindows = group.options.merge || group.options.dedicatedWindow
 
   console.debug(
     'Assigning %o tabs to group %o (%o / %o)...',
     tabs.length,
-    tabGroupId,
+    findTabGroup(group, windowId, acrossWindows)?.id,
     group.title,
     group.color,
   )
 
   // Assign the tabs to the proper tab group
   // If the group does not exist, it is created in the process
-  const attemptGroupAssignment = async ({ waitable = true } = {}) => {
+  const attemptGroupAssignment = async ({
+    waitable = true,
+  } = {}): Promise<number | undefined> => {
     const uncheckedTabIds = tabs.flatMap(tab => tab.id ?? [])
     if (uncheckedTabIds.length === 0) return
     const tabIds = uncheckedTabIds as NonEmptyArray<number>
 
     // We need to query the current tab state because they
     // may have been dragged to a different window
-    const windowId = (await chrome.tabs.get(tabs[0].id!)).windowId
+    const { windowId } = await chrome.tabs.get(tabs[0].id!)
 
-    let tabGroupId = shouldMerge
-      ? chromeState.tabGroups.items.value.find(tabGroupPredicate)?.id
-      : chromeState.tabGroupsByWindowId.value[windowId]?.find(tabGroupPredicate)
-          ?.id
+    const trackerKey = group.options.dedicatedWindow
+      ? isIncognitoWindow(windowId)
+        ? DEDICATED_INCOGNITO_WINDOW_KEY
+        : DEDICATED_WINDOW_KEY
+      : windowId
+
+    let tabGroupId = findTabGroup(group, windowId, acrossWindows)?.id
 
     try {
-      if (waitable && groupCreationTracker.isCreating(windowId, group)) {
+      if (waitable && groupCreationTracker.isCreating(trackerKey, group)) {
         tabGroupId = await groupCreationTracker.getCreationPromise(
-          windowId,
+          trackerKey,
           group,
         )
       }
 
       if (!tabGroupId) {
-        console.debug('Attempt assignment to new group in window %o', windowId)
-        const tabCreationPromise = chrome.tabs.group({
-          tabIds,
-          createProperties: { windowId },
-        })
+        // Dedicated-window groups get a fresh window, unless the
+        // source window holds nothing but the tabs to be grouped anyway
+        const needsOwnWindow =
+          group.options.dedicatedWindow && !windowConsistsOf(windowId, tabIds)
+
+        console.debug(
+          needsOwnWindow
+            ? 'Attempt assignment to new group in a new dedicated window'
+            : 'Attempt assignment to new group in window %o',
+          windowId,
+        )
+
+        const tabCreationPromise = (async () => {
+          let targetWindowId = windowId
+
+          if (needsOwnWindow) {
+            const newWindow = await chrome.windows.create({
+              tabId: tabIds[0],
+              focused: tabs.some(tab => tab.active),
+            })
+            targetWindowId = newWindow!.id!
+
+            if (tabIds.length > 1) {
+              await chrome.tabs.move(tabIds.slice(1), {
+                windowId: targetWindowId,
+                index: -1,
+              })
+            }
+          }
+
+          return chrome.tabs.group({
+            tabIds,
+            createProperties: { windowId: targetWindowId },
+          })
+        })()
 
         groupCreationTracker.queueGroupCreation(
-          windowId,
+          trackerKey,
           group,
           tabCreationPromise,
         )
@@ -219,6 +362,8 @@ async function assignTabsToGroup(
           title: group.title,
           color: group.color,
         })
+
+        tabGroupId = newGroupId
       } else {
         // Change focus if tab has moved to another window
         const currentWindow = await chrome.windows.getCurrent()
@@ -272,7 +417,7 @@ async function assignTabsToGroup(
           const result = attemptGroupAssignment({ waitable: false })
 
           groupCreationTracker.queueGroupCreation(
-            windowId,
+            trackerKey,
             group,
             result.then(id => {
               if (typeof id === 'number') return id
@@ -351,6 +496,8 @@ async function groupAllAppropriateTabs() {
   if (tabsToUnassign.length > 0) {
     await ungroupAppropriateTabs(tabsToUnassign)
   }
+
+  await isolateDedicatedGroups()
 }
 
 const justLoadedGroupConfigurations = tickResetRef(false)
@@ -416,6 +563,12 @@ watch(
 
       // Group's 'merge' option changed
       if (oldGroup.options.merge !== newGroup.options.merge) return true
+
+      // Group's 'dedicatedWindow' option changed
+      if (
+        oldGroup.options.dedicatedWindow !== newGroup.options.dedicatedWindow
+      )
+        return true
 
       // Group has different matchers than before
       if (oldGroup.matchers.length !== newGroup.matchers.length) return true
@@ -618,9 +771,29 @@ chrome.runtime.onUpdateAvailable.addListener(() => {
 })
 
 // Reload the runtime when manually requested
-chrome.runtime.onMessage.addListener(message => {
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message === 'reload') {
     chrome.runtime.reload()
+  } else if (message === 'regroup') {
+    // Re-apply all rules to all open tabs, e.g. triggered from the manager page
+    groupAllAppropriateTabs()
+      .then(() => sendResponse(true))
+      .catch(error => {
+        console.error('Could not regroup tabs:', error)
+        sendResponse(false)
+      })
+
+    // Keep the message channel open for the asynchronous response
+    return true
+  }
+})
+
+// Keyboard shortcut (configurable at chrome://extensions/shortcuts)
+chrome.commands?.onCommand.addListener(command => {
+  if (command === 'open-manager') {
+    chrome.runtime.openOptionsPage().catch(error => {
+      console.error('Could not open manager:', error)
+    })
   }
 })
 
@@ -692,18 +865,14 @@ when(groupConfigurations.loaded)
         // by moving a tab.
         const updatedTab = await chrome.tabs.get(update.tab.id!)
 
-        let assignedAny = false
-        for (const [group, tabs] of chromeTabsByGroupConfiguration.value) {
-          if (!tabs.some(tab => tab.id === updatedTab.id)) continue
+        // Only match the updated tab instead of re-evaluating all tabs
+        const group = getGroupConfigurationForTab(updatedTab)
 
-          assignedAny = true
+        if (group) {
           await assignTabsToGroup([updatedTab], group)
-        }
-
-        // Check if tab has been reassigned,
-        // otherwise check if it needs to be removed from its current group
-        // because the group is configured as strict.
-        if (!assignedAny) {
+        } else {
+          // Tab has not been reassigned, check if it needs to be removed
+          // from its current group because the group is configured as strict.
           await ungroupAppropriateTabs([updatedTab])
         }
       },

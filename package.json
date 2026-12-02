@@ -15,9 +15,13 @@
     "test:lint": "wireit",
     "test:unit": "wireit",
     "test:browser": "wireit",
+    "test:extension": "wireit",
     "test": "wireit",
+    "test:fast": "wireit",
     "build:chromium": "wireit",
     "build:gecko": "wireit",
+    "build": "wireit",
+    "pack": "wireit",
     "pack:chromium": "wireit",
     "pack:gecko": "wireit",
     "deploy": "wireit"
@@ -177,12 +181,32 @@
         "dev"
       ]
     },
+    "test:extension": {
+      "command": "playwright test -c playwright.extension.config.ts",
+      "files": [
+        "src/test/extension/**/*",
+        "playwright.extension.config.ts"
+      ],
+      "output": [],
+      "dependencies": [
+        "build:options:chromium",
+        "build:background:chromium",
+        "build:manifest:chromium"
+      ]
+    },
     "test": {
       "dependencies": [
         "test:types",
         "test:lint",
         "test:unit",
         "test:browser"
+      ]
+    },
+    "test:fast": {
+      "dependencies": [
+        "test:types",
+        "test:lint",
+        "test:unit"
       ]
     },
     "build:chromium": {
@@ -199,6 +223,32 @@
         "build:options:gecko",
         "build:background:gecko",
         "build:manifest:gecko"
+      ]
+    },
+    "build": {
+      "dependencies": [
+        "test:fast",
+        "build:options:chromium",
+        "build:background:chromium",
+        "build:manifest:chromium",
+        "build:options:gecko",
+        "build:background:gecko",
+        "build:manifest:gecko"
+      ]
+    },
+    "pack": {
+      "command": "node pack.ts chromium && node pack.ts gecko",
+      "files": [
+        "extension-chromium/**/*",
+        "extension-gecko/**/*",
+        "pack.ts"
+      ],
+      "output": [
+        "auto-group-tabs.chromium.zip",
+        "auto-group-tabs.gecko.zip"
+      ],
+      "dependencies": [
+        "build"
       ]
     },
     "pack:chromium": {

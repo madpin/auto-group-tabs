@@ -34,11 +34,16 @@ export function useGroupConfigurations() {
       // Group options have been added in v0.0.12, add them if missing
       for (const group of storedGroups) {
         if (!('options' in group)) {
-          group.options = { strict: false, merge: false }
+          group.options = { strict: false, merge: false, dedicatedWindow: false }
         }
 
         if (!('merge' in group.options)) {
           group.options.merge = false
+        }
+
+        // The 'dedicatedWindow' option has been added later on, add it if missing
+        if (!('dedicatedWindow' in group.options)) {
+          group.options.dedicatedWindow = false
         }
       }
 

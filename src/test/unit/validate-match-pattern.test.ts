@@ -32,3 +32,13 @@ it('validates match patterns', () => {
   expect(regex.test('http://example.com:invalid-port')).toBe(false)
   expect(regex.test('example.com:invalid-port')).toBe(false)
 })
+
+it('accepts wildcards inside hosts', () => {
+  const regex = new RegExp(matcherPattern)
+
+  expect(regex.test('192.*')).toBe(true)
+  expect(regex.test('192.168.*')).toBe(true)
+  expect(regex.test('10.*:8080')).toBe(true)
+  expect(regex.test('192.168.1.*/admin/*')).toBe(true)
+  expect(regex.test('http://192.168.*')).toBe(true)
+})

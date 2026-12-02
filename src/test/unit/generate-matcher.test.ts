@@ -134,3 +134,66 @@ it('fails on invalid regular expressions', () => {
   expect(() => generateMatcherRegex('/(unclosed parens/')).toThrow()
   expect(() => generateMatcherRegex('/unfinished')).toThrow()
 })
+
+describe('handles wildcards inside hosts (e.g. local network addresses)', () => {
+  it('trailing wildcard on an IPv4 prefix', () => {
+    const regex = generateMatcherRegex('192.*')
+
+    expect(regex.test('http://192.168.1.1/')).toBe(true)
+    expect(regex.test('https://192.168.0.20:8443/admin')).toBe(true)
+    expect(regex.test('http://192.0.2.1')).toBe(true)
+
+    expect(regex.test('http://1192.168.1.1/')).toBe(false)
+    expect(regex.test('http://10.0.0.1/')).toBe(false)
+    expect(regex.test('https://example.com/?ip=192.168.1.1')).toBe(false)
+    expect(regex.test('https://example.com/192.168.1.1')).toBe(false)
+    expect(regex.test('ftp://192.168.1.1/')).toBe(false)
+  })
+
+  it('longer IPv4 prefix', () => {
+    const regex = generateMatcherRegex('192.168.*')
+
+    expect(regex.test('http://192.168.1.1/')).toBe(true)
+    expect(regex.test('http://192.169.1.1/')).toBe(false)
+  })
+
+  it('wildcard in the middle of a host', () => {
+    const regex = generateMatcherRegex('10.*.*.1')
+
+    expect(regex.test('http://10.0.0.1/')).toBe(true)
+    expect(regex.test('http://10.20.30.1/')).toBe(true)
+    expect(regex.test('http://10.20.30.2/')).toBe(false)
+  })
+
+  it('wildcard host with fixed port', () => {
+    const regex = generateMatcherRegex('10.*:8080')
+
+    expect(regex.test('http://10.0.0.5:8080/')).toBe(true)
+    expect(regex.test('http://10.0.0.5:9090/')).toBe(false)
+    expect(regex.test('http://10.0.0.5/')).toBe(false)
+  })
+
+  it('wildcard host with path', () => {
+    const regex = generateMatcherRegex('192.168.1.*/admin/*')
+
+    expect(regex.test('http://192.168.1.1/admin/')).toBe(true)
+    expect(regex.test('http://192.168.1.254/admin/users')).toBe(true)
+    expect(regex.test('http://192.168.1.1/public/')).toBe(false)
+  })
+
+  it('wildcard inside a named host', () => {
+    const regex = generateMatcherRegex('dev-*.example.com')
+
+    expect(regex.test('https://dev-api.example.com/')).toBe(true)
+    expect(regex.test('https://prod-api.example.com/')).toBe(false)
+    expect(regex.test('https://dev-api.example.com.evil.org/')).toBe(false)
+  })
+
+  it('subdomain wildcard combined with inner wildcard', () => {
+    const regex = generateMatcherRegex('*.corp-*.internal')
+
+    expect(regex.test('https://wiki.corp-eu.internal/')).toBe(true)
+    expect(regex.test('https://corp-us.internal/')).toBe(true)
+    expect(regex.test('https://wiki.corp.internal/')).toBe(false)
+  })
+})
