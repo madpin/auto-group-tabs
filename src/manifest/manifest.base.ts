@@ -11,12 +11,19 @@ export default {
     '256': 'icons/icon256.png',
   },
   default_locale: 'en',
+  // The full-page manager doubles as the options page
   options_ui: {
-    open_in_tab: false,
-    page: 'index.html?context=options',
+    open_in_tab: true,
+    page: 'manager.html',
   },
   action: {
     default_popup: 'index.html?context=popup',
+  },
+  commands: {
+    'open-manager': {
+      description: '__MSG_commandOpenManager__',
+      suggested_key: { default: 'Alt+Shift+G' },
+    },
   },
   permissions: ['tabs', 'tabGroups', 'storage'],
 }

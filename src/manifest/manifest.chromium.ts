@@ -5,4 +5,6 @@ export default {
   background: {
     service_worker: 'background.js',
   },
+  // Requested on demand to detect, and hand over from, the original extension
+  optional_permissions: ['management'],
 }

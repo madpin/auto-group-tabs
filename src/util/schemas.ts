@@ -5,6 +5,8 @@ import { colors } from './resources'
 export const SaveOptionsSchema = z.object({
   strict: z.boolean().default(false),
   merge: z.boolean().default(false),
+  // Keep all tabs of this group together in a window of their own
+  dedicatedWindow: z.boolean().default(false),
 })
 
 const matcherPatternRegex = new RegExp(inputPattern)
@@ -13,7 +15,12 @@ export const GroupConfigurationSchema = z.object({
   id: z.string().uuid(),
   title: z.string(),
   color: z.enum(colors),
-  options: SaveOptionsSchema,
+  // Very old exports may lack options altogether
+  options: SaveOptionsSchema.default({
+    strict: false,
+    merge: false,
+    dedicatedWindow: false,
+  }),
   matchers: z
     .array(
       z

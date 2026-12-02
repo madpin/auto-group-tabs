@@ -56,13 +56,21 @@ function _useReadonlyChromeTabs() {
         detachedTabs.value = [...detachedTabs.value, removedTabId]
       })
 
-      chrome.tabs.onAttached.addListener(async attachedTabId => {
+      chrome.tabs.onAttached.addListener(async (attachedTabId, attachInfo) => {
         if (ignoreChromeRuntimeEvents.value) {
           return
         }
 
         detachedTabs.value = detachedTabs.value.filter(
           tabId => tabId !== attachedTabId,
+        )
+
+        // Keep the tab's window ID in sync, onUpdated is not fired for moves
+        // between windows, which would otherwise leave the state outdated
+        tabs.value = tabs.value.map(tab =>
+          tab.id === attachedTabId
+            ? { ...tab, windowId: attachInfo.newWindowId }
+            : tab,
         )
       })
 

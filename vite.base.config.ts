@@ -44,6 +44,12 @@ export default defineConfig({
     sourcemap: true,
     minify: 'oxc',
     cssMinify: 'lightningcss',
+    rollupOptions: {
+      input: {
+        index: resolve(__dirname, 'src/index.html'),
+        manager: resolve(__dirname, 'src/manager.html'),
+      },
+    },
   },
   test: {
     include: ['./test/unit/**/*.test.ts'],

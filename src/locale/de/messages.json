@@ -203,10 +203,6 @@
     "message": "Die Erweiterung scheint nicht zu reagieren oder neue Regeln nicht anzuwenden? Klicke hier.",
     "description": "Subtitle of the force reload section"
   },
-  "suggestionTitle": {
-    "message": "Vorschläge",
-    "description": "Suggestions title for matcher patterns"
-  },
   "derivedNameChromePage": {
     "message": "Chrome-Seite",
     "description": "Description of a generic Chrome-specific page"
@@ -299,40 +295,512 @@
     "message": "Genau diese URL",
     "description": "Description of an exact URL"
   },
-  "popupHeadline": {
-    "message": "URL-Muster anlegen",
-    "description": "Main headline in a popup"
+  "checkboxDedicatedWindow": {
+    "message": "Eigenes Fenster",
+    "description": "Label of the dedicated window option"
   },
-  "popupSelectLabel": {
-    "message": "Konfigurierte Gruppe auswählen",
-    "description": "Main headline in a popup"
+  "checkboxDedicatedWindowDescription": {
+    "message": "Halte alle Tabs dieser Gruppe in einem eigenen Fenster zusammen. Existiert noch keins, wird ein neues Fenster für die Gruppe geöffnet.",
+    "description": "Description of the dedicated window option"
   },
-  "popupAddLink": {
-    "message": "Weiteres URL-Muster hinzufügen",
-    "description": "Add pattern button in a popup"
+  "commandOpenManager": {
+    "message": "Tab-Gruppen-Verwaltung öffnen",
+    "description": "Description of the keyboard shortcut that opens the manager page"
   },
-  "popupCreateGroup": {
+  "managerPageTitle": {
+    "message": "Auto-Group Tabs · Verwaltung",
+    "description": "Browser tab title of the manager page"
+  },
+  "managerSummary": {
+    "message": "%g Gruppen · %p Muster · %t offene Tabs zugeordnet",
+    "description": "Summary below the app name; %g groups, %p patterns, %t tabs"
+  },
+  "managerSearchPlaceholder": {
+    "message": "Gruppen und Muster durchsuchen…",
+    "description": "Placeholder of the search field"
+  },
+  "managerShowWindows": {
+    "message": "Fenster anzeigen",
+    "description": "Button to show the windows panel"
+  },
+  "managerHideWindows": {
+    "message": "Fenster ausblenden",
+    "description": "Button to hide the windows panel"
+  },
+  "managerRegroup": {
+    "message": "Jetzt neu gruppieren",
+    "description": "Button to apply all rules to all open tabs"
+  },
+  "managerRegroupHint": {
+    "message": "Alle Regeln auf alle offenen Tabs anwenden",
+    "description": "Tooltip of the regroup button"
+  },
+  "managerRegroupDone": {
+    "message": "Alle offenen Tabs wurden neu gruppiert.",
+    "description": "Notice after regrouping"
+  },
+  "managerMoreActions": {
+    "message": "Weitere Aktionen",
+    "description": "Label of overflow menus"
+  },
+  "managerImportAppend": {
+    "message": "Importieren und mit bestehenden Gruppen zusammenführen",
+    "description": "Import menu item (append)"
+  },
+  "managerImportReplace": {
+    "message": "Importieren und alle Gruppen ersetzen",
+    "description": "Import menu item (replace)"
+  },
+  "managerCollapseAll": {
+    "message": "Alle Gruppen einklappen",
+    "description": "Menu item"
+  },
+  "managerExpandAll": {
+    "message": "Alle Gruppen ausklappen",
+    "description": "Menu item"
+  },
+  "managerShortcuts": {
+    "message": "Tastenkürzel einrichten",
+    "description": "Menu item opening the browser's shortcut settings"
+  },
+  "managerTesterTitle": {
+    "message": "URL testen",
+    "description": "Label of the URL tester"
+  },
+  "managerTesterPlaceholder": {
+    "message": "URL testen, z.B. http://192.168.1.1/admin",
+    "description": "Placeholder of the URL tester"
+  },
+  "managerTesterVia": {
+    "message": "über",
+    "description": "Text between the matched group and pattern in the URL tester"
+  },
+  "managerTesterNoMatch": {
+    "message": "Keine Gruppe passt zu dieser URL",
+    "description": "URL tester result when nothing matches"
+  },
+  "managerEmptyTitle": {
+    "message": "Erstelle deine erste Tab-Gruppe",
+    "description": "Empty state headline"
+  },
+  "managerEmptyText": {
+    "message": "Gruppen sammeln Tabs automatisch anhand von URL-Mustern wie github.com, *.example.com oder 192.168.*. Ziehe Tabs aus der Fensterleiste auf eine Gruppe, um ihre Adresse hinzuzufügen.",
+    "description": "Empty state text"
+  },
+  "managerEmptyCreate": {
+    "message": "Gruppe erstellen",
+    "description": "Empty state button"
+  },
+  "managerEmptyLocalNetwork": {
+    "message": "Seiten im lokalen Netzwerk gruppieren",
+    "description": "Empty state button creating a local network group"
+  },
+  "managerNoResults": {
+    "message": "Keine Gruppen passen zur Suche.",
+    "description": "Shown when search has no results"
+  },
+  "managerPriorityExplanation": {
+    "message": "Gruppen werden von der ersten bis zur letzten geprüft, die erste passende Gruppe gewinnt. Ziehe Karten am Griff, um die Priorität zu ändern.",
+    "description": "Hint above the group grid"
+  },
+  "managerSortDisabledHint": {
+    "message": "Leere die Suche, um Gruppen neu anzuordnen.",
+    "description": "Hint shown when sorting is disabled due to search"
+  },
+  "managerDragToReorder": {
+    "message": "Ziehen, um die Priorität zu ändern",
+    "description": "Tooltip of a card's drag handle"
+  },
+  "managerPriorityHint": {
+    "message": "Priorität (erster Treffer gewinnt)",
+    "description": "Tooltip of the priority number"
+  },
+  "managerChangeColor": {
+    "message": "Farbe ändern",
+    "description": "Tooltip of the color button"
+  },
+  "managerUntitledGroup": {
+    "message": "Unbenannte Gruppe",
+    "description": "Placeholder of a group's title input"
+  },
+  "managerOpenTabsHint": {
+    "message": "Offene Tabs, die zu dieser Gruppe passen",
+    "description": "Tooltip of the open tab count"
+  },
+  "managerExpand": {
+    "message": "Ausklappen",
+    "description": "Expand button"
+  },
+  "managerCollapse": {
+    "message": "Einklappen",
+    "description": "Collapse button"
+  },
+  "managerGatherNewWindow": {
+    "message": "Offene Tabs in neues Fenster verschieben",
+    "description": "Group card menu item"
+  },
+  "managerGatherCurrentWindow": {
+    "message": "Offene Tabs ins aktuelle Fenster verschieben",
+    "description": "Group card menu item"
+  },
+  "managerDuplicate": {
+    "message": "Duplizieren",
+    "description": "Group card menu item"
+  },
+  "managerCopySuffix": {
+    "message": "(Kopie)",
+    "description": "Suffix of duplicated group titles"
+  },
+  "managerPatternCount": {
+    "message": "%d Muster",
+    "description": "Summary of a collapsed card"
+  },
+  "managerPatternChipHint": {
+    "message": "Doppelklick zum Bearbeiten · auf andere Gruppe ziehen zum Verschieben",
+    "description": "Tooltip of pattern chips"
+  },
+  "managerPatternMatchesTabs": {
+    "message": "Offene Tabs, die zu diesem Muster passen",
+    "description": "Tooltip of a pattern's tab count"
+  },
+  "managerRemovePattern": {
+    "message": "Muster entfernen",
+    "description": "Label of a pattern's remove button"
+  },
+  "managerDropHint": {
+    "message": "Tabs oder Muster hier ablegen",
+    "description": "Shown in empty pattern lists"
+  },
+  "managerAddPatternPlaceholder": {
+    "message": "Muster hinzufügen: example.com, 192.168.*, /regex/ …",
+    "description": "Placeholder of the add pattern input"
+  },
+  "managerPresets": {
+    "message": "Vorlagen",
+    "description": "Presets menu title"
+  },
+  "managerFromOpenTabs": {
+    "message": "Aus offenen Tabs",
+    "description": "Suggestions section title"
+  },
+  "managerPatternHelp": {
+    "message": "Hilfe zur Muster-Syntax",
+    "description": "Tooltip of the pattern help button"
+  },
+  "managerWindowsTitle": {
+    "message": "Offene Fenster",
+    "description": "Windows panel title"
+  },
+  "managerWindowsSummary": {
+    "message": "%w Fenster · %t Tabs",
+    "description": "Windows panel summary"
+  },
+  "managerWindowsHint": {
+    "message": "Ziehe einen Tab auf eine Gruppe, um seine Adresse hinzuzufügen. Ziehe eine Tab-Gruppe auf ein anderes Fenster, um sie dorthin zu verschieben.",
+    "description": "Windows panel hint"
+  },
+  "managerFilterAll": {
+    "message": "Alle Tabs",
+    "description": "Windows panel filter"
+  },
+  "managerFilterUngrouped": {
+    "message": "Ohne Gruppe",
+    "description": "Windows panel filter"
+  },
+  "managerWindowLabel": {
+    "message": "Fenster %d",
+    "description": "Name of a window"
+  },
+  "managerFocused": {
+    "message": "aktuell",
+    "description": "Badge of the focused window"
+  },
+  "managerMoveToNewWindow": {
+    "message": "In neues Fenster verschieben",
+    "description": "Tab group menu item"
+  },
+  "managerMoveToWindow": {
+    "message": "Nach %s verschieben",
+    "description": "Tab group menu item, %s is a window name"
+  },
+  "managerUngroup": {
+    "message": "Gruppierung aufheben",
+    "description": "Tab group menu item"
+  },
+  "managerMatchedBy": {
+    "message": "Gehört zu „%s“ (Muster %p)",
+    "description": "Tooltip of a tab's group dot"
+  },
+  "managerNoUngroupedTabs": {
+    "message": "Keine ungruppierten Tabs",
+    "description": "Shown when a window has nothing to show"
+  },
+  "managerDropNewWindow": {
+    "message": "Hier ablegen, um in neuem Fenster zu öffnen",
+    "description": "Drop zone text"
+  },
+  "presetLocalNetworkTitle": {
+    "message": "Lokales Netzwerk",
+    "description": "Preset title"
+  },
+  "presetLocalNetworkDescription": {
+    "message": "192.168.*, 10.* und 172.16–31.* (private IPv4-Bereiche)",
+    "description": "Preset description"
+  },
+  "presetLocalNetworkGroupTitle": {
+    "message": "Lokales Netzwerk",
+    "description": "Title of the group created from the local network preset"
+  },
+  "presetIp192Title": {
+    "message": "Jede 192.*-Adresse",
+    "description": "Preset title"
+  },
+  "presetIp192Description": {
+    "message": "Jede IPv4-Adresse, die mit 192 beginnt",
+    "description": "Preset description"
+  },
+  "presetLocalhostTitle": {
+    "message": "Localhost",
+    "description": "Preset title"
+  },
+  "presetLocalhostDescription": {
+    "message": "localhost, 127.0.0.1 und [::1] auf jedem Port",
+    "description": "Preset description"
+  },
+  "presetLocalDomainsTitle": {
+    "message": "Lokale Domains",
+    "description": "Preset title"
+  },
+  "presetLocalDomainsDescription": {
+    "message": "*.local, *.lan, *.internal, *.home.arpa",
+    "description": "Preset description"
+  },
+  "presetBrowserPagesTitle": {
+    "message": "Browser-Seiten",
+    "description": "Preset title"
+  },
+  "presetBrowserPagesDescription": {
+    "message": "Einstellungen, Erweiterungen, Verlauf und andere interne Seiten",
+    "description": "Preset description"
+  },
+  "derivedNameFileExactFileUrl": {
+    "message": "Genau diese Datei",
+    "description": "Description of an exact file:// file URL"
+  },
+  "settingsReassignTitle": {
+    "message": "Tabs neu zuordnen",
+    "description": "Name of the reassign section"
+  },
+  "originalImportMenu": {
+    "message": "Aus der originalen Erweiterung importieren",
+    "description": "Import from the original extension"
+  },
+  "originalImportTitle": {
+    "message": "Aus der originalen Erweiterung importieren",
+    "description": "Import from the original extension"
+  },
+  "originalImportIntro": {
+    "message": "Browser halten die Daten jeder Erweiterung privat, daher können die Gruppen des Originals nicht direkt gelesen werden. Dieser Assistent findet das Original, öffnet dessen Export und übernimmt ab dort.",
+    "description": "Import from the original extension"
+  },
+  "originalImportPermission": {
+    "message": "Um das Original zu finden, erlaube dieser Erweiterung, deine installierten Erweiterungen zu sehen. Das wird nur genutzt, um das Original zu finden, zu öffnen und (falls gewünscht) zu deaktivieren.",
+    "description": "Import from the original extension"
+  },
+  "originalImportAllow": {
+    "message": "Original suchen",
+    "description": "Import from the original extension"
+  },
+  "originalImportSearching": {
+    "message": "Suche nach dem Original…",
+    "description": "Import from the original extension"
+  },
+  "originalImportNotFound": {
+    "message": "Das Original scheint nicht installiert zu sein. Du kannst trotzdem eine daraus exportierte Datei importieren.",
+    "description": "Import from the original extension"
+  },
+  "originalImportFound": {
+    "message": "%s gefunden (Version %v)",
+    "description": "Import from the original extension"
+  },
+  "originalImportEnabled": {
+    "message": "aktiv",
+    "description": "Import from the original extension"
+  },
+  "originalImportDisabled": {
+    "message": "deaktiviert",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep1": {
+    "message": "Gruppen exportieren",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep1Text": {
+    "message": "Öffne die Einstellungen des Originals und klicke dort auf",
+    "description": "Import from the original extension"
+  },
+  "originalImportOpen": {
+    "message": "Einstellungen des Originals öffnen",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep2": {
+    "message": "Exportierte Datei importieren",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep2Text": {
+    "message": "Heruntergeladene Datei hier ablegen",
+    "description": "Import from the original extension"
+  },
+  "originalImportChoose": {
+    "message": "oder auswählen…",
+    "description": "Import from the original extension"
+  },
+  "originalImportResult": {
+    "message": "Importiert: %a neue Gruppen, %m bestehende Gruppen haben neue Muster erhalten.",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep3": {
+    "message": "Original deaktivieren",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep3Text": {
+    "message": "Sonst gruppieren beide Erweiterungen gleichzeitig deine Tabs. Du kannst es jederzeit unter chrome://extensions wieder aktivieren.",
+    "description": "Import from the original extension"
+  },
+  "originalImportDisable": {
+    "message": "Original deaktivieren",
+    "description": "Import from the original extension"
+  },
+  "originalImportDisabledDone": {
+    "message": "Das Original ist deaktiviert.",
+    "description": "Import from the original extension"
+  },
+  "originalImportClose": {
+    "message": "Fertig",
+    "description": "Import from the original extension"
+  },
+  "originalBannerText": {
+    "message": "Die originale Erweiterung ist ebenfalls aktiv, daher gruppieren beide deine Tabs.",
+    "description": "Import from the original extension"
+  },
+  "originalBannerImport": {
+    "message": "Gruppen importieren",
+    "description": "Import from the original extension"
+  },
+  "originalBannerDismiss": {
+    "message": "Ausblenden",
+    "description": "Import from the original extension"
+  },
+  "popupScopeDevice": {
+    "message": "Nur dieses Gerät",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSite": {
+    "message": "Diese Seite",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeDomain": {
+    "message": "Ganz %s",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSubdomains": {
+    "message": "Diese Seite und ihre Subdomains",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSection": {
+    "message": "Nur der Bereich %s",
+    "description": "Popup pattern scope"
+  },
+  "popupScopePage": {
+    "message": "Nur genau diese Seite",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkLocal": {
+    "message": "Geräte in diesem Netzwerk",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkWide": {
+    "message": "Größerer Netzwerkbereich",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkAll": {
+    "message": "Jede %s-Adresse",
+    "description": "Popup pattern scope"
+  },
+  "popupOpenManager": {
+    "message": "Verwaltung öffnen (Alt+Umschalt+G)",
+    "description": "Popup"
+  },
+  "popupCurrentlyIn": {
+    "message": "Gruppiert in",
+    "description": "Popup"
+  },
+  "popupWhichPages": {
+    "message": "Welche Seiten?",
+    "description": "Popup"
+  },
+  "popupOpenTabsMatched": {
+    "message": "Offene Tabs, die damit gruppiert würden",
+    "description": "Popup"
+  },
+  "popupCustomPattern": {
+    "message": "Eigenes Muster, z.B. 192.168.*",
+    "description": "Popup"
+  },
+  "popupWhichGroup": {
+    "message": "In welche Gruppe?",
+    "description": "Popup"
+  },
+  "popupThisTabGroup": {
+    "message": "Gruppe dieses Tabs",
+    "description": "Popup"
+  },
+  "popupNewGroup": {
     "message": "Neue Gruppe",
-    "description": "Create Group item in the popup menu select"
+    "description": "Popup"
   },
-  "popupSaveButton": {
-    "message": "Neue Muster speichern",
-    "description": "Save button for new URL patterns item in a popup"
+  "popupAlreadyIn": {
+    "message": "Bereits in „%s“, wird verschoben.",
+    "description": "Popup"
   },
-  "popupSavedMessage": {
-    "message": "URL-Muster wurden gespeichert",
-    "description": "Message when new patterns have been saved in a popup"
+  "popupAlreadyAdded": {
+    "message": "Bereits in dieser Gruppe",
+    "description": "Popup"
   },
-  "popupMoreOptions": {
-    "message": "Weitere Optionen",
-    "description": "Button to go to options page from a popup"
+  "popupCreateAndAdd": {
+    "message": "„%s“ erstellen und hinzufügen",
+    "description": "Popup"
   },
-  "popupEditCurrentGroup": {
-    "message": "Alle Regeln für",
-    "description": "Edit existing tab group configuration button from a popup"
+  "popupMoveTo": {
+    "message": "Nach „%s“ verschieben",
+    "description": "Popup"
   },
-  "popupAddCurrentGroup": {
-    "message": "Konfiguration erstellen für",
-    "description": "Add tab group configuration button from a popup"
+  "popupAddTo": {
+    "message": "Zu „%s“ hinzufügen",
+    "description": "Popup"
+  },
+  "popupAddedTo": {
+    "message": "hinzugefügt zu",
+    "description": "Popup"
+  },
+  "popupShadowed": {
+    "message": "Diese Seite passt weiterhin zuerst zu „%s“, da diese Gruppe eine höhere Priorität hat. Ändere die Reihenfolge in der Verwaltung.",
+    "description": "Popup"
+  },
+  "popupEditInManager": {
+    "message": "In Verwaltung bearbeiten",
+    "description": "Popup"
+  },
+  "popupMoreScopes": {
+    "message": "%d weitere Optionen oder eigenes Muster",
+    "description": "Popup"
+  },
+  "popupCustomScope": {
+    "message": "Eigenes Muster",
+    "description": "Popup"
+  },
+  "popupChooseGroup": {
+    "message": "Gruppe auswählen",
+    "description": "Popup"
   }
 }

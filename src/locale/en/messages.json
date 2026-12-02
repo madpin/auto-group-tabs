@@ -207,10 +207,6 @@
     "message": "Neuzuweisung",
     "description": "Name of the reassign section"
   },
-  "suggestionTitle": {
-    "message": "Suggestions",
-    "description": "Suggestions title for matcher patterns"
-  },
   "derivedNameChromePage": {
     "message": "Chrome Page",
     "description": "Description of a generic Chrome-specific page"
@@ -303,40 +299,504 @@
     "message": "This exact URL",
     "description": "Description of an exact URL"
   },
-  "popupHeadline": {
-    "message": "Add Grouping Patterns",
-    "description": "Main headline in a popup"
+  "checkboxDedicatedWindow": {
+    "message": "Own window",
+    "description": "Label of the dedicated window option"
   },
-  "popupSelectLabel": {
-    "message": "Select group configuration",
-    "description": "Main headline in a popup"
+  "checkboxDedicatedWindowDescription": {
+    "message": "Keep all tabs of this group together in a window of their own. A new window is opened for the group if none exists yet.",
+    "description": "Description of the dedicated window option"
   },
-  "popupAddLink": {
-    "message": "Add another pattern",
-    "description": "Add pattern button in a popup"
+  "commandOpenManager": {
+    "message": "Open the tab group manager",
+    "description": "Description of the keyboard shortcut that opens the manager page"
   },
-  "popupCreateGroup": {
-    "message": "Create group",
-    "description": "Create Group item in the popup menu select"
+  "managerPageTitle": {
+    "message": "Auto-Group Tabs · Manager",
+    "description": "Browser tab title of the manager page"
   },
-  "popupSaveButton": {
-    "message": "Save new patterns",
-    "description": "Save button for new URL patterns item in a popup"
+  "managerSummary": {
+    "message": "%g groups · %p patterns · %t open tabs matched",
+    "description": "Summary below the app name; %g groups, %p patterns, %t tabs"
   },
-  "popupSavedMessage": {
-    "message": "Patterns have been saved",
-    "description": "Message when new patterns have been saved in a popup"
+  "managerSearchPlaceholder": {
+    "message": "Search groups and patterns…",
+    "description": "Placeholder of the search field"
   },
-  "popupMoreOptions": {
-    "message": "More options",
-    "description": "Button to go to options page from a popup"
+  "managerShowWindows": {
+    "message": "Show windows",
+    "description": "Button to show the windows panel"
   },
-  "popupEditCurrentGroup": {
-    "message": "Show all rules for",
-    "description": "Edit existing tab group configuration button from a popup"
+  "managerHideWindows": {
+    "message": "Hide windows",
+    "description": "Button to hide the windows panel"
   },
-  "popupAddCurrentGroup": {
-    "message": "Create configuration for",
-    "description": "Add tab group configuration button from a popup"
+  "managerRegroup": {
+    "message": "Regroup now",
+    "description": "Button to apply all rules to all open tabs"
+  },
+  "managerRegroupHint": {
+    "message": "Apply all rules to every open tab",
+    "description": "Tooltip of the regroup button"
+  },
+  "managerRegroupDone": {
+    "message": "All open tabs have been regrouped.",
+    "description": "Notice after regrouping"
+  },
+  "managerMoreActions": {
+    "message": "More actions",
+    "description": "Label of overflow menus"
+  },
+  "managerImportAppend": {
+    "message": "Import and merge with existing groups",
+    "description": "Import menu item (append)"
+  },
+  "managerImportReplace": {
+    "message": "Import and replace all groups",
+    "description": "Import menu item (replace)"
+  },
+  "managerCollapseAll": {
+    "message": "Collapse all groups",
+    "description": "Menu item"
+  },
+  "managerExpandAll": {
+    "message": "Expand all groups",
+    "description": "Menu item"
+  },
+  "managerShortcuts": {
+    "message": "Configure keyboard shortcut",
+    "description": "Menu item opening the browser's shortcut settings"
+  },
+  "managerTesterTitle": {
+    "message": "Test a URL",
+    "description": "Label of the URL tester"
+  },
+  "managerTesterPlaceholder": {
+    "message": "Test a URL, e.g. http://192.168.1.1/admin",
+    "description": "Placeholder of the URL tester"
+  },
+  "managerTesterVia": {
+    "message": "via",
+    "description": "Text between the matched group and pattern in the URL tester"
+  },
+  "managerTesterNoMatch": {
+    "message": "No group matches this URL",
+    "description": "URL tester result when nothing matches"
+  },
+  "managerEmptyTitle": {
+    "message": "Create your first tab group",
+    "description": "Empty state headline"
+  },
+  "managerEmptyText": {
+    "message": "Groups collect tabs automatically based on URL patterns like github.com, *.example.com or 192.168.*. Drag tabs from the windows panel onto a group to add their address.",
+    "description": "Empty state text"
+  },
+  "managerEmptyCreate": {
+    "message": "Create a group",
+    "description": "Empty state button"
+  },
+  "managerEmptyLocalNetwork": {
+    "message": "Group my local network sites",
+    "description": "Empty state button creating a local network group"
+  },
+  "managerNoResults": {
+    "message": "No groups match your search.",
+    "description": "Shown when search has no results"
+  },
+  "managerPriorityExplanation": {
+    "message": "Groups are checked from first to last, the first matching group wins. Drag cards by their handle to change priority.",
+    "description": "Hint above the group grid"
+  },
+  "managerSortDisabledHint": {
+    "message": "Clear the search to reorder groups.",
+    "description": "Hint shown when sorting is disabled due to search"
+  },
+  "managerDragToReorder": {
+    "message": "Drag to change priority",
+    "description": "Tooltip of a card's drag handle"
+  },
+  "managerPriorityHint": {
+    "message": "Priority (first match wins)",
+    "description": "Tooltip of the priority number"
+  },
+  "managerChangeColor": {
+    "message": "Change color",
+    "description": "Tooltip of the color button"
+  },
+  "managerUntitledGroup": {
+    "message": "Untitled group",
+    "description": "Placeholder of a group's title input"
+  },
+  "managerOpenTabsHint": {
+    "message": "Open tabs matched by this group",
+    "description": "Tooltip of the open tab count"
+  },
+  "managerExpand": {
+    "message": "Expand",
+    "description": "Expand button"
+  },
+  "managerCollapse": {
+    "message": "Collapse",
+    "description": "Collapse button"
+  },
+  "managerGatherNewWindow": {
+    "message": "Move open tabs to a new window",
+    "description": "Group card menu item"
+  },
+  "managerGatherCurrentWindow": {
+    "message": "Move open tabs to the current window",
+    "description": "Group card menu item"
+  },
+  "managerDuplicate": {
+    "message": "Duplicate",
+    "description": "Group card menu item"
+  },
+  "managerCopySuffix": {
+    "message": "(copy)",
+    "description": "Suffix of duplicated group titles"
+  },
+  "managerPatternCount": {
+    "message": "%d patterns",
+    "description": "Summary of a collapsed card"
+  },
+  "managerPatternChipHint": {
+    "message": "Double-click to edit · drag to another group to move",
+    "description": "Tooltip of pattern chips"
+  },
+  "managerPatternMatchesTabs": {
+    "message": "Open tabs matched by this pattern",
+    "description": "Tooltip of a pattern's tab count"
+  },
+  "managerRemovePattern": {
+    "message": "Remove pattern",
+    "description": "Label of a pattern's remove button"
+  },
+  "managerDropHint": {
+    "message": "Drop tabs or patterns here",
+    "description": "Shown in empty pattern lists"
+  },
+  "managerAddPatternPlaceholder": {
+    "message": "Add pattern: example.com, 192.168.*, /regex/ …",
+    "description": "Placeholder of the add pattern input"
+  },
+  "managerPresets": {
+    "message": "Presets",
+    "description": "Presets menu title"
+  },
+  "managerFromOpenTabs": {
+    "message": "From open tabs",
+    "description": "Suggestions section title"
+  },
+  "managerPatternHelp": {
+    "message": "Pattern syntax help",
+    "description": "Tooltip of the pattern help button"
+  },
+  "managerWindowsTitle": {
+    "message": "Open windows",
+    "description": "Windows panel title"
+  },
+  "managerWindowsSummary": {
+    "message": "%w windows · %t tabs",
+    "description": "Windows panel summary"
+  },
+  "managerWindowsHint": {
+    "message": "Drag a tab onto a group to add its address. Drag a tab group onto another window to move it there.",
+    "description": "Windows panel hint"
+  },
+  "managerFilterAll": {
+    "message": "All tabs",
+    "description": "Windows panel filter"
+  },
+  "managerFilterUngrouped": {
+    "message": "Ungrouped",
+    "description": "Windows panel filter"
+  },
+  "managerWindowLabel": {
+    "message": "Window %d",
+    "description": "Name of a window"
+  },
+  "managerFocused": {
+    "message": "current",
+    "description": "Badge of the focused window"
+  },
+  "managerMoveToNewWindow": {
+    "message": "Move to new window",
+    "description": "Tab group menu item"
+  },
+  "managerMoveToWindow": {
+    "message": "Move to %s",
+    "description": "Tab group menu item, %s is a window name"
+  },
+  "managerUngroup": {
+    "message": "Ungroup tabs",
+    "description": "Tab group menu item"
+  },
+  "managerMatchedBy": {
+    "message": "Belongs to “%s” (pattern %p)",
+    "description": "Tooltip of a tab's group dot"
+  },
+  "managerNoUngroupedTabs": {
+    "message": "No ungrouped tabs",
+    "description": "Shown when a window has nothing to show"
+  },
+  "managerDropNewWindow": {
+    "message": "Drop here to open in a new window",
+    "description": "Drop zone text"
+  },
+  "presetLocalNetworkTitle": {
+    "message": "Local network",
+    "description": "Preset title"
+  },
+  "presetLocalNetworkDescription": {
+    "message": "192.168.*, 10.* and 172.16–31.* (private IPv4 ranges)",
+    "description": "Preset description"
+  },
+  "presetLocalNetworkGroupTitle": {
+    "message": "Local network",
+    "description": "Title of the group created from the local network preset"
+  },
+  "presetIp192Title": {
+    "message": "Any 192.* address",
+    "description": "Preset title"
+  },
+  "presetIp192Description": {
+    "message": "Every IPv4 address starting with 192",
+    "description": "Preset description"
+  },
+  "presetLocalhostTitle": {
+    "message": "Localhost",
+    "description": "Preset title"
+  },
+  "presetLocalhostDescription": {
+    "message": "localhost, 127.0.0.1 and [::1] on any port",
+    "description": "Preset description"
+  },
+  "presetLocalDomainsTitle": {
+    "message": "Local domains",
+    "description": "Preset title"
+  },
+  "presetLocalDomainsDescription": {
+    "message": "*.local, *.lan, *.internal, *.home.arpa",
+    "description": "Preset description"
+  },
+  "presetBrowserPagesTitle": {
+    "message": "Browser pages",
+    "description": "Preset title"
+  },
+  "presetBrowserPagesDescription": {
+    "message": "Settings, extensions, history and other built-in pages",
+    "description": "Preset description"
+  },
+  "originalImportMenu": {
+    "message": "Import from the original Auto-Group Tabs",
+    "description": "Import from the original extension"
+  },
+  "originalImportTitle": {
+    "message": "Import from the original Auto-Group Tabs",
+    "description": "Import from the original extension"
+  },
+  "originalImportIntro": {
+    "message": "Browsers keep each extension's data private, so the original's groups can't be read directly. This assistant finds the original, opens its export, and takes over from there.",
+    "description": "Import from the original extension"
+  },
+  "originalImportPermission": {
+    "message": "To find the original, allow this extension to see your installed extensions. This is only used to find, open and (if you want) disable the original.",
+    "description": "Import from the original extension"
+  },
+  "originalImportAllow": {
+    "message": "Find the original",
+    "description": "Import from the original extension"
+  },
+  "originalImportSearching": {
+    "message": "Looking for the original…",
+    "description": "Import from the original extension"
+  },
+  "originalImportNotFound": {
+    "message": "The original Auto-Group Tabs doesn't seem to be installed. You can still import a file exported from it.",
+    "description": "Import from the original extension"
+  },
+  "originalImportFound": {
+    "message": "Found %s (version %v)",
+    "description": "Import from the original extension"
+  },
+  "originalImportEnabled": {
+    "message": "active",
+    "description": "Import from the original extension"
+  },
+  "originalImportDisabled": {
+    "message": "disabled",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep1": {
+    "message": "Export its groups",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep1Text": {
+    "message": "Open its settings page, then click",
+    "description": "Import from the original extension"
+  },
+  "originalImportOpen": {
+    "message": "Open the original's settings",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep2": {
+    "message": "Import the exported file",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep2Text": {
+    "message": "Drop the downloaded file here",
+    "description": "Import from the original extension"
+  },
+  "originalImportChoose": {
+    "message": "or choose it…",
+    "description": "Import from the original extension"
+  },
+  "originalImportResult": {
+    "message": "Imported: %a new groups, %m existing groups got new patterns.",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep3": {
+    "message": "Disable the original",
+    "description": "Import from the original extension"
+  },
+  "originalImportStep3Text": {
+    "message": "Otherwise both extensions group your tabs at the same time. You can re-enable it any time at chrome://extensions.",
+    "description": "Import from the original extension"
+  },
+  "originalImportDisable": {
+    "message": "Disable the original",
+    "description": "Import from the original extension"
+  },
+  "originalImportDisabledDone": {
+    "message": "The original is disabled.",
+    "description": "Import from the original extension"
+  },
+  "originalImportClose": {
+    "message": "Done",
+    "description": "Import from the original extension"
+  },
+  "originalBannerText": {
+    "message": "The original Auto-Group Tabs is active too, so both group your tabs.",
+    "description": "Import from the original extension"
+  },
+  "originalBannerImport": {
+    "message": "Import its groups",
+    "description": "Import from the original extension"
+  },
+  "originalBannerDismiss": {
+    "message": "Dismiss",
+    "description": "Import from the original extension"
+  },
+  "popupScopeDevice": {
+    "message": "Only this device",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSite": {
+    "message": "This site",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeDomain": {
+    "message": "All of %s",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSubdomains": {
+    "message": "This site and its subdomains",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeSection": {
+    "message": "Only the %s section",
+    "description": "Popup pattern scope"
+  },
+  "popupScopePage": {
+    "message": "Only this exact page",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkLocal": {
+    "message": "Devices on this network",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkWide": {
+    "message": "Wider network range",
+    "description": "Popup pattern scope"
+  },
+  "popupScopeNetworkAll": {
+    "message": "Every %s address",
+    "description": "Popup pattern scope"
+  },
+  "popupOpenManager": {
+    "message": "Open the manager (Alt+Shift+G)",
+    "description": "Popup"
+  },
+  "popupCurrentlyIn": {
+    "message": "Grouped in",
+    "description": "Popup"
+  },
+  "popupWhichPages": {
+    "message": "Which pages?",
+    "description": "Popup"
+  },
+  "popupOpenTabsMatched": {
+    "message": "Open tabs this would group",
+    "description": "Popup"
+  },
+  "popupCustomPattern": {
+    "message": "Custom pattern, e.g. 192.168.*",
+    "description": "Popup"
+  },
+  "popupWhichGroup": {
+    "message": "Into which group?",
+    "description": "Popup"
+  },
+  "popupThisTabGroup": {
+    "message": "this tab's group",
+    "description": "Popup"
+  },
+  "popupNewGroup": {
+    "message": "New group",
+    "description": "Popup"
+  },
+  "popupAlreadyIn": {
+    "message": "Already in “%s”, it will be moved.",
+    "description": "Popup"
+  },
+  "popupAlreadyAdded": {
+    "message": "Already in this group",
+    "description": "Popup"
+  },
+  "popupCreateAndAdd": {
+    "message": "Create “%s” and add",
+    "description": "Popup"
+  },
+  "popupMoveTo": {
+    "message": "Move to “%s”",
+    "description": "Popup"
+  },
+  "popupAddTo": {
+    "message": "Add to “%s”",
+    "description": "Popup"
+  },
+  "popupAddedTo": {
+    "message": "added to",
+    "description": "Popup"
+  },
+  "popupShadowed": {
+    "message": "This page still matches “%s” first, as that group has a higher priority. Reorder groups in the manager.",
+    "description": "Popup"
+  },
+  "popupEditInManager": {
+    "message": "Edit in manager",
+    "description": "Popup"
+  },
+  "popupMoreScopes": {
+    "message": "%d more options or a custom pattern",
+    "description": "Popup"
+  },
+  "popupCustomScope": {
+    "message": "Custom pattern",
+    "description": "Popup"
+  },
+  "popupChooseGroup": {
+    "message": "Choose a group",
+    "description": "Popup"
   }
 }

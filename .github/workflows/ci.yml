@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Pinned: Playwright 1.57 can't install browsers on newer Ubuntu releases
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Type checks, lint and unit tests, then production builds for Chromium & Firefox
+      - run: npm run build
+
+      # End-to-end tests against the built extension in a real (headless) Chromium
+      - run: npx playwright install --with-deps chromium
+      # Build the original extension to test the hand-over from it
+      - name: Build original extension
+        run: |
+          git clone --depth 1 https://github.com/loilo/auto-group-tabs.git "$RUNNER_TEMP/original"
+          cd "$RUNNER_TEMP/original"
+          npm ci
+          npx vite -c vite.chromium.config.ts build
+          npx rolldown -c rolldown-background.chromium.config.ts
+          node -e 'fs.writeFileSync("extension-chromium/manifest.json", JSON.stringify((await import("./src/manifest/manifest.chromium.ts")).default, null, 2))'
+
+      - run: npm run test:extension
+        env:
+          ORIGINAL_EXTENSION_PATH: ${{ runner.temp }}/original/extension-chromium
+
+      - name: Pack extensions
+        run: |
+          node pack.ts chromium
+          node pack.ts gecko
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auto-group-tabs-${{ github.sha }}
+          path: auto-group-tabs.*.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: auto-group-tabs-${{ github.sha }}
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" auto-group-tabs.*.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
