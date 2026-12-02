@@ -57,7 +57,7 @@ The manager lives at its own address (`chrome-extension://<id>/manager.html`). O
 - Drag **cards** to change priority. Groups are checked top to bottom and the first match wins.
 - Drag **patterns** from one group to another.
 - Drag a **tab** from the windows panel onto a group to add its address.
-- Drag a **tab group** onto another window, or onto *new window*, to move it.
+- Drag a **tab group** onto another window, or onto _new window_, to move it.
 
 ### 🪟 Multi-window
 
@@ -77,6 +77,8 @@ Open **Behavior** in the manager's ⋮ menu to switch these on or off. Each one 
 - **Keep only the current group open** (off by default): switching to a tab in a group collapses the window's other groups.
 
 A group that holds the active tab is never collapsed.
+
+Under **Tab count** (off by default) you can show how many tabs each group holds, as a suffix such as `News (3)`, `News [3]` or `News · 3`. It's kept up to date as tabs come and go, and only applies to groups created from your configurations. The configuration itself keeps the plain name. A trailing count in one of these styles is treated as the counter, so a group deliberately named `Top (5)` would be rewritten.
 
 ### 🎯 Powerful patterns
 
@@ -98,10 +100,11 @@ This extension is **not on the Chrome Web Store or Firefox Add-ons**. You instal
 2. **Chrome / Chromium**:
    1. Unzip the file.
    2. Open `chrome://extensions`.
-   3. Enable *Developer mode*.
-   4. Click *Load unpacked* and pick the unzipped folder.
+   3. Enable _Developer mode_.
+   4. Click _Load unpacked_ and pick the unzipped folder.
 
-   **Firefox**: open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on…* and pick the zip file. The zip isn't signed, so Firefox removes the add-on when it quits and you have to load it again.
+   **Firefox**: open `about:debugging#/runtime/this-firefox`, click _Load Temporary Add-on…_ and pick the zip file. The zip isn't signed, so Firefox removes the add-on when it quits and you have to load it again.
+
 3. Pin the extension and click it, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>, to open the manager. You can change the shortcut at `chrome://extensions/shortcuts`.
 
 ### From source
@@ -124,7 +127,7 @@ Browsers keep each extension's data private, so this extension can't read the or
 
 1. Open the manager and choose **Import from the original Auto-Group Tabs**. It's in the empty state and in the ⋮ menu.
 2. Click **Find the original**. The browser asks once for permission to see your installed extensions. This optional permission is only used to find, open and disable the original.
-3. Click **Open the original's settings**, then click *Settings → Transfer Configuration → Save grouping rules to file* there.
+3. Click **Open the original's settings**, then click _Settings → Transfer Configuration → Save grouping rules to file_ there.
 4. Drop the downloaded file into the dialog, or anywhere on the manager page. Groups with the same title and color are merged, and all others are added.
 5. Click **Disable the original**, so the two extensions don't both group your tabs. You can re-enable it at any time in `chrome://extensions`.
 
@@ -134,18 +137,18 @@ Once the permission is granted, the manager shows a banner whenever the original
 
 ## URL patterns
 
-| Pattern                    | Matches                                                       |
-| -------------------------- | ------------------------------------------------------------- |
-| `example.com`              | `http(s)://example.com/…` on any port                         |
-| `*.example.com`            | `example.com` and all its subdomains                          |
-| `192.*`                    | any host starting with `192.`, e.g. `http://192.168.1.1:8080` |
-| `192.168.1.*/admin/*`      | admin pages of every host in `192.168.1.x`                    |
-| `10.*:8080`                | hosts in `10.x.x.x` on port 8080 only                         |
-| `dev-*.example.com`        | `dev-api.example.com`, `dev-web.example.com`, …               |
-| `https://example.com`      | only the `https` scheme                                       |
-| `example.com/docs/*`       | everything below `/docs/`                                     |
-| `chrome://settings/*`      | browser pages (any scheme with `://`)                         |
-| `/^https?:\/\/172\.(1[6-9]\|2\d\|3[01])\./` | regular expressions, written between slashes |
+| Pattern                                     | Matches                                                       |
+| ------------------------------------------- | ------------------------------------------------------------- |
+| `example.com`                               | `http(s)://example.com/…` on any port                         |
+| `*.example.com`                             | `example.com` and all its subdomains                          |
+| `192.*`                                     | any host starting with `192.`, e.g. `http://192.168.1.1:8080` |
+| `192.168.1.*/admin/*`                       | admin pages of every host in `192.168.1.x`                    |
+| `10.*:8080`                                 | hosts in `10.x.x.x` on port 8080 only                         |
+| `dev-*.example.com`                         | `dev-api.example.com`, `dev-web.example.com`, …               |
+| `https://example.com`                       | only the `https` scheme                                       |
+| `example.com/docs/*`                        | everything below `/docs/`                                     |
+| `chrome://settings/*`                       | browser pages (any scheme with `://`)                         |
+| `/^https?:\/\/172\.(1[6-9]\|2\d\|3[01])\./` | regular expressions, written between slashes                  |
 
 Inside a host, `*` matches any run of characters, but never the port or the path. For the full match pattern syntax see the [Chrome documentation](https://developer.chrome.com/docs/extensions/mv3/match_patterns/).
 
@@ -187,7 +190,7 @@ This will start up the Vite dev server and serve the manager page on [localhost:
 
 In this mode, Chrome extension APIs accessed during production (e.g. `chrome.i18n` and `chrome.storage`) use browser-based fallbacks.
 
-> **Note:** The live *Open windows* panel and window actions need the extension APIs and are hidden in this mode. For the compact options/popup views, use the [device toolbar](https://developers.google.com/web/tools/chrome-devtools/device-mode) of Chrome's devtools with a 400×600px viewport.
+> **Note:** The live _Open windows_ panel and window actions need the extension APIs and are hidden in this mode. For the compact options/popup views, use the [device toolbar](https://developers.google.com/web/tools/chrome-devtools/device-mode) of Chrome's devtools with a 400×600px viewport.
 
 ### Testing in the Browser
 

@@ -2,6 +2,7 @@ import { toRawDeep } from '@/composables'
 import * as lzma from '@/util/lzma'
 import * as conflictManager from './conflict-manager'
 import { writeStorage } from './storage'
+import { stripTabCount } from './tab-count'
 import { GroupConfiguration, SaveOptions } from './types'
 
 /**
@@ -55,7 +56,11 @@ export function createGroupConfigurationMatcher(
   group: Partial<Pick<GroupConfiguration, 'title' | 'color'>>,
 ) {
   return (tabGroup: Partial<Pick<GroupConfiguration, 'title' | 'color'>>) =>
-    tabGroup.title === group.title && tabGroup.color === group.color
+    tabGroup.color === group.color &&
+    (tabGroup.title === group.title ||
+      // Tab groups may carry a tab count suffix, e.g. "News (3)"
+      (tabGroup.title !== undefined &&
+        stripTabCount(tabGroup.title) === group.title))
 }
 
 /**
