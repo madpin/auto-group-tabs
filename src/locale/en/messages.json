@@ -862,5 +862,29 @@
   "behaviorClose": {
     "message": "Done",
     "description": "Button closing the behavior dialog."
+  },
+  "behaviorTabCountHeading": {
+    "message": "Tab count",
+    "description": "Section heading in the behavior dialog."
+  },
+  "behaviorShowTabCount": {
+    "message": "Show number of tabs in group names",
+    "description": "Switch label."
+  },
+  "behaviorShowTabCountDesc": {
+    "message": "Appends the number of tabs to the name of each managed group, e.g. “News (3)”. Your configuration keeps the plain name.",
+    "description": "Switch description."
+  },
+  "behaviorTabCountStyle": {
+    "message": "Style",
+    "description": "Tab count option in the behavior dialog."
+  },
+  "behaviorTabCountPreview": {
+    "message": "Preview:",
+    "description": "Tab count option in the behavior dialog."
+  },
+  "behaviorTabCountExample": {
+    "message": "News",
+    "description": "Tab count option in the behavior dialog."
   }
 }

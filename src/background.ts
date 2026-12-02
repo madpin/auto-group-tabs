@@ -15,13 +15,19 @@ import {
 import { GroupCreationTracker } from '@/util/group-creation-tracker'
 import { generateMatcherRegex } from '@/util/matcher-regex'
 import { GroupConfiguration, NonEmptyArray } from '@/util/types'
+import { normalizeSettings } from '@/util/settings'
 import { when } from '@/util/when'
 import { sortAllWindows, startOrganizer } from './organizer'
+import { startTabCounts, updateTabCounts } from './tab-counts'
+import { stripTabCount } from '@/util/tab-count'
 
 ignoreChromeRuntimeEvents.value = true
 
 // Listeners for ordering and collapsing tab groups (see settings)
 startOrganizer()
+
+// Optionally shows the number of tabs in the title of tab groups (see settings)
+startTabCounts(() => groupConfigurations.data.value)
 
 const groupConfigurations = useGroupConfigurations()
 
@@ -99,7 +105,9 @@ function getGroupConfigurationForTab(tab: chrome.tabs.Tab) {
   }
 
   const groupIndex = getGroupIndexForUrl(tab.url)
-  return groupIndex === -1 ? undefined : groupConfigurations.data.value[groupIndex]
+  return groupIndex === -1
+    ? undefined
+    : groupConfigurations.data.value[groupIndex]
 }
 
 // Matching URLs against all configured patterns is the hottest path of the
@@ -290,9 +298,9 @@ async function assignTabsToGroup(
 
   // Assign the tabs to the proper tab group
   // If the group does not exist, it is created in the process
-  const attemptGroupAssignment = async ({
-    waitable = true,
-  } = {}): Promise<number | undefined> => {
+  const attemptGroupAssignment = async ({ waitable = true } = {}): Promise<
+    number | undefined
+  > => {
     const uncheckedTabIds = tabs.flatMap(tab => tab.id ?? [])
     if (uncheckedTabIds.length === 0) return
     const tabIds = uncheckedTabIds as NonEmptyArray<number>
@@ -570,9 +578,7 @@ watch(
       if (oldGroup.options.merge !== newGroup.options.merge) return true
 
       // Group's 'dedicatedWindow' option changed
-      if (
-        oldGroup.options.dedicatedWindow !== newGroup.options.dedicatedWindow
-      )
+      if (oldGroup.options.dedicatedWindow !== newGroup.options.dedicatedWindow)
         return true
 
       // Group has different matchers than before
@@ -611,10 +617,7 @@ watch(
 
         programmaticallyUpdatingTabGroups.value = true
         for (const tabGroup of chromeState.tabGroups.items.value) {
-          if (
-            tabGroup.title === oldGroup.title &&
-            tabGroup.color === oldGroup.color
-          ) {
+          if (createGroupConfigurationMatcher(oldGroup)(tabGroup)) {
             // Wait until updated
             await chrome.tabGroups.update(tabGroup.id, {
               title: newGroup.title,
@@ -650,10 +653,8 @@ watch(
       )
       const groupsToDelete = chromeState.tabGroups.items.value.filter(
         tabGroup =>
-          deletedGroupConfigurations.some(
-            groupConfiguration =>
-              groupConfiguration.title === tabGroup.title &&
-              groupConfiguration.color === tabGroup.color,
+          deletedGroupConfigurations.some(groupConfiguration =>
+            createGroupConfigurationMatcher(groupConfiguration)(tabGroup),
           ),
       )
 
@@ -702,9 +703,11 @@ watch(chromeState.tabGroups.lastUpdated, async tabGroup => {
   )
   if (!oldTabGroup) return
   if (
-    oldTabGroup.title === tabGroup.title &&
+    stripTabCount(oldTabGroup.title ?? '') ===
+      stripTabCount(tabGroup.title ?? '') &&
     oldTabGroup.color === tabGroup.color
   )
+    // Unchanged, or only the tab count suffix has been updated
     return
 
   const matchesOldGroup = createGroupConfigurationMatcher(oldTabGroup)
@@ -728,7 +731,12 @@ watch(chromeState.tabGroups.lastUpdated, async tabGroup => {
     }
 
     const updatedGroupItem = groupsCopy.find(matchesOldGroup)!
-    updatedGroupItem.title = tabGroup.title ?? ''
+    const showTabCount = normalizeSettings(
+      (await chrome.storage.sync.get('settings')).settings,
+    ).showTabCount
+    updatedGroupItem.title = showTabCount
+      ? stripTabCount(tabGroup.title ?? '')
+      : (tabGroup.title ?? '')
     updatedGroupItem.color = tabGroup.color
 
     await saveGroupConfigurations(groupsCopy)
@@ -812,6 +820,7 @@ when(groupConfigurations.loaded)
       'Extension state initialized, grouping all appropriate tabs now...',
     )
     await groupAllAppropriateTabs()
+    updateTabCounts()
 
     console.debug(
       'Initial grouping done, begin listening to chrome runtime events...',
@@ -875,6 +884,7 @@ when(groupConfigurations.loaded)
 
         if (group) {
           await assignTabsToGroup([updatedTab], group)
+          updateTabCounts()
         } else {
           // Tab has not been reassigned, check if it needs to be removed
           // from its current group because the group is configured as strict.

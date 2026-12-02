@@ -1,3 +1,5 @@
+import { TabCountStyle, tabCountStyles } from './tab-count'
+
 /**
  * Global extension behavior that is configurable by the user
  * (as opposed to the per-group configuration).
@@ -13,6 +15,10 @@ export type Settings = {
   collapseOnNewTab: boolean
   /** Collapse all other groups when switching to a tab inside a group */
   collapseOthersOnSwitch: boolean
+  /** Append the number of tabs to the title of every managed tab group */
+  showTabCount: boolean
+  /** How the count is written after the title */
+  tabCountStyle: TabCountStyle
 }
 
 export const MIN_COLLAPSE_DELAY_SECONDS = 30
@@ -24,6 +30,8 @@ export const defaultSettings: Readonly<Settings> = {
   collapseDelaySeconds: 120,
   collapseOnNewTab: false,
   collapseOthersOnSwitch: false,
+  showTabCount: false,
+  tabCountStyle: 'parentheses',
 }
 
 export function clampCollapseDelay(value: unknown) {
@@ -55,5 +63,11 @@ export function normalizeSettings(raw: unknown): Settings {
     ),
     collapseOnNewTab: bool('collapseOnNewTab'),
     collapseOthersOnSwitch: bool('collapseOthersOnSwitch'),
+    showTabCount: bool('showTabCount'),
+    tabCountStyle: tabCountStyles.includes(
+      stored.tabCountStyle as TabCountStyle,
+    )
+      ? (stored.tabCountStyle as TabCountStyle)
+      : defaultSettings.tabCountStyle,
   }
 }
