@@ -1,5 +1,5 @@
 import { whenever } from '@vueuse/core'
-import { computed, readonly, ref } from 'vue'
+import { computed, readonly, ref, shallowRef } from 'vue'
 import { ignoreChromeRuntimeEvents } from './util'
 import { useReadonlyChromeWindows } from './windows'
 
@@ -10,7 +10,9 @@ export type TabUpdate = {
 }
 
 function _useReadonlyChromeTabs() {
-  const tabs = ref<chrome.tabs.Tab[]>([])
+  // Shallow: tab objects are only ever replaced, never mutated, so there is no
+  // need to wrap each of them in a reactive proxy
+  const tabs = shallowRef<chrome.tabs.Tab[]>([])
   const detachedTabs = ref<number[]>([])
   const loaded = ref(false)
   const lastCreated = ref<chrome.tabs.Tab | undefined>(undefined)
@@ -86,11 +88,14 @@ function _useReadonlyChromeTabs() {
         }
 
         const index = tabs.value.findIndex(tab => tab.id === updatedTab.id)
-        tabs.value = [
-          ...tabs.value.slice(0, index),
-          updatedTab,
-          ...tabs.value.slice(index + 1),
-        ]
+        if (index === -1) {
+          // Unknown tab (e.g. created while events were ignored)
+          tabs.value = [...tabs.value, updatedTab]
+        } else {
+          const next = tabs.value.slice()
+          next[index] = updatedTab
+          tabs.value = next
+        }
       })
     })
   } else {
