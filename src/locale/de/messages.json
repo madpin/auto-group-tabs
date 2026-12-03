@@ -851,6 +851,58 @@
     "message": "Alle Gruppen des Fensters werden eingeklappt, außer der, in der du dich befindest.",
     "description": "Switch description."
   },
+  "behaviorCollapseOnTabClose": {
+    "message": "Gruppen beim Schließen eines Tabs einklappen",
+    "description": "Switch label."
+  },
+  "behaviorCollapseOnTabCloseDesc": {
+    "message": "Alle Gruppen des Fensters werden eingeklappt, außer der, in der du dich befindest.",
+    "description": "Switch description."
+  },
+  "sortLabel": {
+    "message": "Tabs in der Gruppe sortieren",
+    "description": "Group sorting."
+  },
+  "sortDirectionLabel": {
+    "message": "Richtung",
+    "description": "Group sorting."
+  },
+  "sortRegexLabel": {
+    "message": "Regex auf die URL",
+    "description": "Group sorting."
+  },
+  "sortRegexPlaceholder": {
+    "message": "/item/(\\d+)",
+    "description": "Group sorting."
+  },
+  "sortMode_none": {
+    "message": "Nicht sortieren",
+    "description": "Group sorting."
+  },
+  "sortMode_title": {
+    "message": "Nach Tab-Titel",
+    "description": "Group sorting."
+  },
+  "sortMode_url": {
+    "message": "Nach URL",
+    "description": "Group sorting."
+  },
+  "sortMode_domain": {
+    "message": "Nach Domain",
+    "description": "Group sorting."
+  },
+  "sortMode_regex": {
+    "message": "Nach Regex auf die URL (erste Erfassungsgruppe)",
+    "description": "Group sorting."
+  },
+  "sortDirection_asc": {
+    "message": "Aufsteigend (A–Z)",
+    "description": "Group sorting."
+  },
+  "sortDirection_desc": {
+    "message": "Absteigend (Z–A)",
+    "description": "Group sorting."
+  },
   "behaviorCollapseOnSwitch": {
     "message": "Nur die aktuelle Gruppe offen halten",
     "description": "Switch label."

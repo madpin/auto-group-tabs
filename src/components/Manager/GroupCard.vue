@@ -4,6 +4,7 @@ import { computed, inject, nextTick, ref, watch } from 'vue'
 import * as conflictManager from '@/util/conflict-manager'
 import { colors } from '@/util/resources'
 import type { GroupConfiguration, Translation } from '@/util/types'
+import { sortDirections, sortModes } from '@/util/group-sort'
 import PatternChips from './PatternChips.vue'
 
 const props = defineProps<{
@@ -105,6 +106,20 @@ const optionToggles = computed(() => [
     description: msg.checkboxDedicatedWindowDescription,
   },
 ])
+
+const sortItems = computed(() =>
+  sortModes.map(mode => ({
+    value: mode,
+    title: msg[`sortMode_${mode}` as keyof Translation],
+  })),
+)
+
+const sortDirectionItems = computed(() =>
+  sortDirections.map(direction => ({
+    value: direction,
+    title: msg[`sortDirection_${direction}` as keyof Translation],
+  })),
+)
 </script>
 
 <template>
@@ -275,6 +290,47 @@ const optionToggles = computed(() => [
           </template>
         </v-tooltip>
       </div>
+
+      <div class="sort-row">
+        <v-select
+          :model-value="group.options.sort"
+          class="sort-mode"
+          :items="sortItems"
+          :label="msg.sortLabel"
+          density="compact"
+          variant="outlined"
+          hide-details
+          prepend-inner-icon="mdi-sort"
+          @update:model-value="patchOptions({ sort: $event })"
+        />
+        <v-select
+          v-if="group.options.sort !== 'none'"
+          :model-value="group.options.sortDirection"
+          class="sort-direction"
+          :items="sortDirectionItems"
+          :label="msg.sortDirectionLabel"
+          density="compact"
+          variant="outlined"
+          hide-details
+          @update:model-value="patchOptions({ sortDirection: $event })"
+        />
+        <v-text-field
+          v-if="group.options.sort === 'regex'"
+          :model-value="group.options.sortRegex"
+          class="sort-regex"
+          :label="msg.sortRegexLabel"
+          :placeholder="msg.sortRegexPlaceholder"
+          density="compact"
+          variant="outlined"
+          hide-details
+          spellcheck="false"
+          @change="
+            patchOptions({
+              sortRegex: ($event.target as HTMLInputElement).value,
+            })
+          "
+        />
+      </div>
     </div>
 
     <div v-if="collapsed" class="collapsed-summary">
@@ -284,6 +340,22 @@ const optionToggles = computed(() => [
 </template>
 
 <style scoped>
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sort-mode,
+.sort-direction {
+  flex: 1 1 160px;
+}
+
+.sort-regex {
+  flex: 2 1 240px;
+}
+
 .group-card {
   --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--background));
 

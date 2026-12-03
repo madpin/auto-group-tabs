@@ -555,6 +555,16 @@ const shortcutHint = navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl+K'
           </v-btn>
 
           <v-btn
+            variant="text"
+            color="neutral"
+            prepend-icon="mdi-tune-variant"
+            class="behavior-button"
+            @click="showBehavior = true"
+          >
+            {{ msg.managerBehavior }}
+          </v-btn>
+
+          <v-btn
             v-if="isExtensionWorker"
             variant="text"
             color="neutral"

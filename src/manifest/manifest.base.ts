@@ -1,6 +1,6 @@
 export default {
   name: '__MSG_appName__',
-  version: '0.2.1',
+  version: '0.3.0',
   manifest_version: 3,
   description: '__MSG_appDesc__',
   homepage_url: 'https://github.com/madpin/auto-group-tabs',

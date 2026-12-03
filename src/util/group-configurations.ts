@@ -9,7 +9,14 @@ import { GroupConfiguration, SaveOptions } from './types'
  * Default options for newly created group configurations
  */
 export function defaultSaveOptions(): SaveOptions {
-  return { strict: false, merge: false, dedicatedWindow: false }
+  return {
+    strict: false,
+    merge: false,
+    dedicatedWindow: false,
+    sort: 'none',
+    sortDirection: 'asc',
+    sortRegex: '',
+  }
 }
 
 /**
@@ -58,9 +65,12 @@ export function createGroupConfigurationMatcher(
   return (tabGroup: Partial<Pick<GroupConfiguration, 'title' | 'color'>>) =>
     tabGroup.color === group.color &&
     (tabGroup.title === group.title ||
-      // Tab groups may carry a tab count suffix, e.g. "News (3)"
+      // Either side may be a live tab group carrying a tab count suffix,
+      // e.g. "News (3)", depending on how the matcher is used
       (tabGroup.title !== undefined &&
-        stripTabCount(tabGroup.title) === group.title))
+        group.title !== undefined &&
+        (stripTabCount(tabGroup.title) === group.title ||
+          stripTabCount(group.title) === tabGroup.title)))
 }
 
 /**

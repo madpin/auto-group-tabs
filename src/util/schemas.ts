@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { inputPattern } from './helpers'
+import { sortDirections, sortModes } from './group-sort'
 import { colors } from './resources'
 
 export const SaveOptionsSchema = z.object({
@@ -7,6 +8,10 @@ export const SaveOptionsSchema = z.object({
   merge: z.boolean().default(false),
   // Keep all tabs of this group together in a window of their own
   dedicatedWindow: z.boolean().default(false),
+  // Keep the tabs inside the group in order
+  sort: z.enum(sortModes).default('none'),
+  sortDirection: z.enum(sortDirections).default('asc'),
+  sortRegex: z.string().default(''),
 })
 
 const matcherPatternRegex = new RegExp(inputPattern)
@@ -20,6 +25,9 @@ export const GroupConfigurationSchema = z.object({
     strict: false,
     merge: false,
     dedicatedWindow: false,
+    sort: 'none',
+    sortDirection: 'asc',
+    sortRegex: '',
   }),
   matchers: z
     .array(

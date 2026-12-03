@@ -73,6 +73,8 @@ Open **Behavior** in the manager's ⋮ menu to switch these on or off. Each one 
 
 - **Groups before single tabs** (on by default): every tab group is moved in front of all ungrouped tabs. Pinned tabs stay where they are. The order of the groups, of the single tabs and of the tabs inside each group is kept, and no group is ever changed, only moved.
 - **Collapse unused groups after a while** (off by default): a group you haven't worked in for the chosen time (at least 30 seconds, default 2 minutes) is collapsed.
+- **Sort tabs in a group** (per group, off by default): keep a group's tabs ordered by title, URL, domain, or a capture group of a regex on the URL, ascending or descending. Set it on the group card in the manager.
+- **Collapse groups when closing a tab** (off by default): all other groups in that window fold away.
 - **Collapse groups when opening a new tab** (off by default): all other groups in that window fold away.
 - **Keep only the current group open** (off by default): switching to a tab in a group collapses the window's other groups.
 

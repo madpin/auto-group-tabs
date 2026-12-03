@@ -25,7 +25,14 @@ test.beforeEach(async ({ page }) => {
       title: 'Test Group',
       color: 'blue',
       matchers: [],
-      options: { strict: true, merge: false, dedicatedWindow: false },
+      options: {
+        strict: true,
+        merge: false,
+        dedicatedWindow: false,
+        sort: 'none',
+        sortDirection: 'asc',
+        sortRegex: '',
+      },
     } as GroupConfigurationWithoutId,
   ])
 

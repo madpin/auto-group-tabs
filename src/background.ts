@@ -24,7 +24,7 @@ import { stripTabCount } from '@/util/tab-count'
 ignoreChromeRuntimeEvents.value = true
 
 // Listeners for ordering and collapsing tab groups (see settings)
-startOrganizer()
+startOrganizer(() => groupConfigurations.data.value)
 
 // Optionally shows the number of tabs in the title of tab groups (see settings)
 startTabCounts(() => groupConfigurations.data.value)

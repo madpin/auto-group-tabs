@@ -123,6 +123,14 @@ const delay = computed({
             hide-details="auto"
           />
           <v-switch
+            v-model="settings.data.value.collapseOnTabClose"
+            class="behavior-collapse-tab-close"
+            :label="msg.behaviorCollapseOnTabClose"
+            :messages="msg.behaviorCollapseOnTabCloseDesc"
+            color="primary"
+            hide-details="auto"
+          />
+          <v-switch
             v-model="settings.data.value.collapseOthersOnSwitch"
             class="behavior-collapse-switch"
             :label="msg.behaviorCollapseOnSwitch"

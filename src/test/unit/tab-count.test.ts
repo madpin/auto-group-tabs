@@ -34,3 +34,21 @@ describe('tab count suffix', () => {
     expect(matches({ title: 'Other (3)', color: 'blue' })).toBe(false)
   })
 })
+
+describe('createGroupConfigurationMatcher with counts', () => {
+  const config = { title: 'News', color: 'blue' as const }
+  const live = { title: 'News (3)', color: 'blue' as const }
+
+  it('matches in both argument orders', () => {
+    expect(createGroupConfigurationMatcher(live)(config)).toBe(true)
+    expect(createGroupConfigurationMatcher(config)(live)).toBe(true)
+  })
+  it('still requires the same color and base title', () => {
+    expect(
+      createGroupConfigurationMatcher(config)({ ...live, color: 'red' }),
+    ).toBe(false)
+    expect(
+      createGroupConfigurationMatcher(config)({ ...live, title: 'Other (3)' }),
+    ).toBe(false)
+  })
+})

@@ -11,7 +11,10 @@
  * that a restarted worker would have lost.
  */
 import { planGroupsFirst } from '@/util/group-order'
+import { createGroupConfigurationMatcher } from '@/util/group-configurations'
+import { planGroupSort } from '@/util/group-sort'
 import { loadSettings } from '@/util/settings-cache'
+import { GroupConfiguration } from '@/util/types'
 
 const NONE = -1 // chrome.tabGroups.TAB_GROUP_ID_NONE
 const SWEEP_ALARM = 'collapse-sweep'
@@ -20,6 +23,8 @@ const NEW_TAB_COLLAPSE_DELAY_MS = 300
 const DRAG_RETRY_MS = 500
 
 // ----- Keeping groups in front of single tabs -----
+
+let getConfigurations: () => GroupConfiguration[] = () => []
 
 const pendingSorts = new Set<number>()
 /** Windows whose groups we're moving right now, their move events are ours */
@@ -37,12 +42,13 @@ async function runPendingSorts() {
   const windowIds = [...pendingSorts]
   pendingSorts.clear()
 
-  if (!(await loadSettings()).groupsFirst) return
+  const { groupsFirst } = await loadSettings()
 
   for (const windowId of windowIds) {
     sortingWindows.add(windowId)
     try {
-      await sortWindow(windowId)
+      if (groupsFirst) await sortWindow(windowId)
+      await sortGroupTabs(windowId)
     } catch (error) {
       if (String(error).includes('user may be dragging')) {
         // Try again once the drag is over
@@ -78,9 +84,47 @@ async function sortWindow(windowId: number) {
   }
 }
 
+/** Keep the tabs inside each group in the order its configuration asks for */
+async function sortGroupTabs(windowId: number) {
+  const configurations = getConfigurations().filter(
+    ({ options }) => options.sort !== 'none',
+  )
+  if (!configurations.length) return
+
+  const window = await chrome.windows.get(windowId)
+  if (window.type !== 'normal') return
+
+  const tabGroups = await chrome.tabGroups.query({ windowId })
+  for (const tabGroup of tabGroups) {
+    const configuration = configurations.find(configuration =>
+      createGroupConfigurationMatcher(configuration)(tabGroup),
+    )
+    if (!configuration) continue
+
+    const tabs = (
+      await chrome.tabs.query({ windowId, groupId: tabGroup.id })
+    ).sort((a, b) => a.index - b.index)
+    const order = planGroupSort(
+      tabs.map(({ id, title, url, pendingUrl }) => ({
+        id: id!,
+        title,
+        url: url || pendingUrl,
+      })),
+      configuration.options,
+    )
+    if (!order) continue
+
+    // Place the tabs one by one, the group's first slot is where it starts
+    const start = tabs[0].index
+    for (const [offset, tabId] of order.entries()) {
+      console.debug('Moving tab %o to index %o', tabId, start + offset)
+      await chrome.tabs.move(tabId, { index: start + offset })
+    }
+  }
+}
+
 /** Put the groups of all windows in front of the single tabs */
 export async function sortAllWindows() {
-  if (!(await loadSettings()).groupsFirst) return
   for (const window of await chrome.windows.getAll({
     windowTypes: ['normal'],
   })) {
@@ -247,6 +291,22 @@ async function onTabCreated(tab: chrome.tabs.Tab) {
   }, NEW_TAB_COLLAPSE_DELAY_MS)
 }
 
+async function onTabRemoved(
+  _tabId: number,
+  info: { windowId: number; isWindowClosing: boolean },
+) {
+  // Nothing to tidy when the whole window goes away
+  if (info.isWindowClosing) return
+  if (!(await loadSettings()).collapseOnTabClose) return
+
+  // Let the browser pick the next active tab first
+  setTimeout(() => {
+    collapseOtherGroups(info.windowId).catch(error => {
+      console.error('Could not collapse tab groups:', error)
+    })
+  }, NEW_TAB_COLLAPSE_DELAY_MS)
+}
+
 // ----- Wiring -----
 
 function guarded<Args extends unknown[]>(
@@ -259,7 +319,9 @@ function guarded<Args extends unknown[]>(
   }
 }
 
-export function startOrganizer() {
+export function startOrganizer(configurations: () => GroupConfiguration[]) {
+  getConfigurations = configurations
+
   // Sorting: anything that can change the order of groups and tabs
   chrome.tabs.onCreated.addListener(tab => scheduleSort(tab.windowId))
   chrome.tabs.onMoved.addListener((_id, info) =>
@@ -269,7 +331,14 @@ export function startOrganizer() {
     scheduleSort(info.newWindowId),
   )
   chrome.tabs.onUpdated.addListener((_id, changes, tab) => {
-    if ('groupId' in changes || 'pinned' in changes) scheduleSort(tab.windowId)
+    const sortsTabs = () =>
+      getConfigurations().some(({ options }) => options.sort !== 'none')
+    if (
+      'groupId' in changes ||
+      'pinned' in changes ||
+      (('title' in changes || 'url' in changes) && sortsTabs())
+    )
+      scheduleSort(tab.windowId)
   })
   chrome.tabGroups?.onCreated.addListener(group => scheduleSort(group.windowId))
   chrome.tabGroups?.onMoved.addListener(group =>
@@ -278,6 +347,7 @@ export function startOrganizer() {
 
   // Collapsing
   chrome.tabs.onCreated.addListener(guarded(onTabCreated))
+  chrome.tabs.onRemoved.addListener(guarded(onTabRemoved))
   chrome.tabs.onActivated.addListener(guarded(onTabActivated))
   chrome.tabGroups?.onUpdated.addListener(
     guarded(async group => {
@@ -304,7 +374,10 @@ export function startOrganizer() {
   // React to changed settings
   chrome.storage.onChanged.addListener(
     guarded(async (changes, area) => {
-      if (area !== 'sync' || !changes.settings) return
+      if (area !== 'sync') return
+      // Group sort options live in the group configurations
+      if (changes.groups && !changes.settings) await sortAllWindows()
+      if (!changes.settings) return
       await syncSweepAlarm()
       await sortAllWindows()
     }),

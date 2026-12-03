@@ -13,6 +13,8 @@ export type Settings = {
   collapseDelaySeconds: number
   /** Collapse all other groups when a new tab is opened */
   collapseOnNewTab: boolean
+  /** Collapse all other groups when a tab is closed */
+  collapseOnTabClose: boolean
   /** Collapse all other groups when switching to a tab inside a group */
   collapseOthersOnSwitch: boolean
   /** Append the number of tabs to the title of every managed tab group */
@@ -29,6 +31,7 @@ export const defaultSettings: Readonly<Settings> = {
   collapseAfterDelay: false,
   collapseDelaySeconds: 120,
   collapseOnNewTab: false,
+  collapseOnTabClose: false,
   collapseOthersOnSwitch: false,
   showTabCount: false,
   tabCountStyle: 'parentheses',
@@ -62,6 +65,7 @@ export function normalizeSettings(raw: unknown): Settings {
       stored.collapseDelaySeconds ?? defaultSettings.collapseDelaySeconds,
     ),
     collapseOnNewTab: bool('collapseOnNewTab'),
+    collapseOnTabClose: bool('collapseOnTabClose'),
     collapseOthersOnSwitch: bool('collapseOthersOnSwitch'),
     showTabCount: bool('showTabCount'),
     tabCountStyle: tabCountStyles.includes(
