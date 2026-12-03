@@ -29,6 +29,9 @@ let getConfigurations: () => GroupConfiguration[] = () => []
 const pendingSorts = new Set<number>()
 /** Windows whose groups we're moving right now, their move events are ours */
 const sortingWindows = new Set<number>()
+/** How often a window's sort was retried after the layout changed under it */
+const layoutRetries = new Map<number, number>()
+const MAX_LAYOUT_RETRIES = 3
 let sortTimer: ReturnType<typeof setTimeout> | undefined
 
 function scheduleSort(windowId: number | undefined, delay = SORT_DEBOUNCE_MS) {
@@ -49,10 +52,23 @@ async function runPendingSorts() {
     try {
       if (groupsFirst) await sortWindow(windowId)
       await sortGroupTabs(windowId)
+      layoutRetries.delete(windowId)
     } catch (error) {
       if (String(error).includes('user may be dragging')) {
         // Try again once the drag is over
         scheduleSort(windowId, DRAG_RETRY_MS)
+      } else if (
+        /middle of another group|No (tab|group) with id/.test(String(error))
+      ) {
+        // The layout changed between reading it and moving things around.
+        // Try again on a fresh layout, but not forever.
+        const attempts = (layoutRetries.get(windowId) ?? 0) + 1
+        layoutRetries.set(windowId, attempts)
+        if (attempts <= MAX_LAYOUT_RETRIES) {
+          scheduleSort(windowId, DRAG_RETRY_MS)
+        } else {
+          console.error('Could not order tab groups:', error)
+        }
       } else if (!String(error).includes('No window with id')) {
         console.error('Could not order tab groups:', error)
       }
@@ -314,6 +330,11 @@ function guarded<Args extends unknown[]>(
 ): (...args: Args) => void {
   return (...args) => {
     Promise.resolve(handler(...args)).catch(error => {
+      // The tab or group was closed while we were handling its event
+      if (/No (tab|group|window) with id/.test(String(error))) {
+        console.debug('Tab organizer: target is gone:', error)
+        return
+      }
       console.error('Tab organizer failed:', error)
     })
   }
