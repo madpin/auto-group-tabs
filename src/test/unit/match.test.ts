@@ -1,3 +1,4 @@
+import { defaultSaveOptions } from '@/util/group-configurations'
 import { describe, expect, it } from 'vitest'
 import {
   compileGroups,
@@ -9,15 +10,12 @@ import {
 } from '@/util/match'
 import type { GroupConfiguration } from '@/util/types'
 
-const group = (
-  title: string,
-  matchers: string[],
-): GroupConfiguration => ({
+const group = (title: string, matchers: string[]): GroupConfiguration => ({
   id: crypto.randomUUID(),
   title,
   color: 'blue',
   matchers,
-  options: { strict: false, merge: false, dedicatedWindow: false },
+  options: defaultSaveOptions(),
 })
 
 describe('findMatch', () => {
@@ -31,9 +29,7 @@ describe('findMatch', () => {
     expect(findMatch(compiled, 'http://192.168.1.1/')?.group.title).toBe(
       'Router',
     )
-    expect(findMatch(compiled, 'http://192.168.1.20/')?.group.title).toBe(
-      'LAN',
-    )
+    expect(findMatch(compiled, 'http://192.168.1.20/')?.group.title).toBe('LAN')
     expect(findMatch(compiled, 'http://192.168.1.20/')?.pattern).toBe('192.*')
     expect(findMatch(compiled, 'https://docs.example.com/')?.index).toBe(2)
     expect(findMatch(compiled, 'https://other.org/')).toBeUndefined()

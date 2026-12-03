@@ -11,6 +11,7 @@ import OverlayDialog from './OverlayDialog.vue'
 import { useGroupConfigurations } from '@/composables'
 import { useViewStore } from '@/stores'
 import * as conflictManager from '@/util/conflict-manager'
+import { defaultSaveOptions } from '@/util/group-configurations'
 import { SaveOptions, Translation } from '@/util/types'
 import { useStyleTag } from '@vueuse/core'
 import {
@@ -35,11 +36,7 @@ const props = withDefaults(
   {
     title: '',
     deletable: false,
-    options: () => ({
-      strict: false,
-      merge: false,
-      dedicatedWindow: false,
-    }),
+    options: () => defaultSaveOptions(),
   },
 )
 
@@ -140,6 +137,7 @@ function save(event: KeyboardEvent) {
 
   event.preventDefault()
   emit('save', editTitle.value, editColor.value, {
+    ...props.options,
     strict: editStrict.value,
     merge: editMerge.value,
     dedicatedWindow: editDedicatedWindow.value,

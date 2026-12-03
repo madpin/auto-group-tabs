@@ -48,10 +48,32 @@ async function applyCounts() {
   }
 }
 
+let running = false
+let rerun = false
+
+/** Runs never overlap, a run that overlapped with a change is repeated so stale counts can't win */
+async function applyCountsSerialized() {
+  if (running) {
+    rerun = true
+    return
+  }
+  running = true
+  try {
+    do {
+      rerun = false
+      await applyCounts()
+    } while (rerun)
+  } finally {
+    running = false
+  }
+}
+
 export function updateTabCounts() {
   clearTimeout(timer)
   timer = setTimeout(() => {
-    applyCounts().catch(error => console.error('Tab counts failed:', error))
+    applyCountsSerialized().catch(error =>
+      console.error('Tab counts failed:', error),
+    )
   }, DEBOUNCE_MS)
 }
 

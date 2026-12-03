@@ -25,7 +25,14 @@ test.beforeEach(async ({ page }) => {
       title: 'Test Group',
       color: 'blue',
       matchers: [],
-      options: { strict: true, merge: true, dedicatedWindow: false },
+      options: {
+        strict: true,
+        merge: true,
+        dedicatedWindow: false,
+        sort: 'none',
+        sortDirection: 'asc',
+        sortRegex: '',
+      },
     } as GroupConfigurationWithoutId,
   ])
 
@@ -105,7 +112,14 @@ test('Edit and save groups', async ({ page }) => {
       title: 'Edited Group',
       color: 'red',
       matchers: [],
-      options: { strict: false, merge: false, dedicatedWindow: false },
+      options: {
+        strict: false,
+        merge: false,
+        dedicatedWindow: false,
+        sort: 'none',
+        sortDirection: 'asc',
+        sortRegex: '',
+      },
     },
   ])
 })
@@ -136,7 +150,14 @@ test('Delete Groups and undo deletion', async ({ page }) => {
       title: 'Test Group',
       color: 'blue',
       matchers: [],
-      options: { strict: true, merge: true, dedicatedWindow: false },
+      options: {
+        strict: true,
+        merge: true,
+        dedicatedWindow: false,
+        sort: 'none',
+        sortDirection: 'asc',
+        sortRegex: '',
+      },
     },
   ])
 })

@@ -16,7 +16,10 @@ import {
   useSyncedCopy,
 } from '@/composables'
 import { useViewStore } from '@/stores'
-import { saveGroupConfigurations } from '@/util/group-configurations'
+import {
+  defaultSaveOptions,
+  saveGroupConfigurations,
+} from '@/util/group-configurations'
 import { GroupConfiguration, SaveOptions, Translation } from '@/util/types'
 
 const msg = inject<Translation>('msg')!
@@ -101,7 +104,7 @@ function deleteGroup(group: GroupConfiguration) {
 function addGroup(
   title: string,
   color: `${chrome.tabGroups.Color}`,
-  { strict, merge, dedicatedWindow }: SaveOptions,
+  saveOptions: SaveOptions,
 ) {
   const id = crypto.randomUUID()
 
@@ -110,11 +113,7 @@ function addGroup(
     title: title,
     color: color,
     matchers: [],
-    options: {
-      strict,
-      merge,
-      dedicatedWindow,
-    },
+    options: { ...defaultSaveOptions(), ...saveOptions },
   })
 
   // oxlint-disable-next-line @typescript-eslint/no-floating-promises
@@ -288,7 +287,6 @@ onMounted(() => {
     </v-container>
   </Layout>
 </template>
-
 
 <style scoped>
 .settings {

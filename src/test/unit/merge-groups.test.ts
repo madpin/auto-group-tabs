@@ -12,7 +12,14 @@ const group = (
   title,
   color,
   matchers,
-  options: { strict: false, merge: false, dedicatedWindow: false },
+  options: {
+    strict: false,
+    merge: false,
+    dedicatedWindow: false,
+    sort: 'none',
+    sortDirection: 'asc',
+    sortRegex: '',
+  },
 })
 
 it('unites patterns of groups with the same title & color', () => {
@@ -34,9 +41,11 @@ it('appends other groups with fresh IDs', () => {
     [{ ...shared, color: 'red' }, group('Work', 'blue', [])],
   )
 
-  expect(result.groups.map(({ title, color }) => `${title}/${color}`)).toEqual(
-    ['LAN/cyan', 'LAN/red', 'Work/blue'],
-  )
+  expect(result.groups.map(({ title, color }) => `${title}/${color}`)).toEqual([
+    'LAN/cyan',
+    'LAN/red',
+    'Work/blue',
+  ])
   expect(new Set(result.groups.map(({ id }) => id)).size).toBe(3)
   expect(result).toMatchObject({ added: 2, merged: 0 })
 })
@@ -64,5 +73,8 @@ it('accepts export files of the original extension', () => {
     strict: true,
     merge: false,
     dedicatedWindow: false,
+    sort: 'none',
+    sortDirection: 'asc',
+    sortRegex: '',
   })
 })

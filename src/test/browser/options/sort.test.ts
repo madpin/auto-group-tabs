@@ -21,19 +21,40 @@ test('Drag and drop groups', async ({ page }) => {
     title: 'Test Group 1',
     color: 'blue',
     matchers: [],
-    options: { strict: true, merge: false, dedicatedWindow: false },
+    options: {
+      strict: true,
+      merge: false,
+      dedicatedWindow: false,
+      sort: 'none',
+      sortDirection: 'asc',
+      sortRegex: '',
+    },
   }
   const group2 = {
     title: 'Test Group 2',
     color: 'red',
     matchers: ['example.com', 'example.org'],
-    options: { strict: true, merge: false, dedicatedWindow: false },
+    options: {
+      strict: true,
+      merge: false,
+      dedicatedWindow: false,
+      sort: 'none',
+      sortDirection: 'asc',
+      sortRegex: '',
+    },
   }
   const group3 = {
     title: 'Test Group 3',
     color: 'green',
     matchers: ['github.com'],
-    options: { strict: true, merge: false, dedicatedWindow: false },
+    options: {
+      strict: true,
+      merge: false,
+      dedicatedWindow: false,
+      sort: 'none',
+      sortDirection: 'asc',
+      sortRegex: '',
+    },
   }
 
   // Define groups programmatically
