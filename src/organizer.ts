@@ -11,7 +11,7 @@
  * that a restarted worker would have lost.
  */
 import { planGroupsFirst } from '@/util/group-order'
-import { normalizeSettings, Settings } from '@/util/settings'
+import { loadSettings } from '@/util/settings-cache'
 
 const NONE = -1 // chrome.tabGroups.TAB_GROUP_ID_NONE
 const SWEEP_ALARM = 'collapse-sweep'
@@ -19,14 +19,11 @@ const SORT_DEBOUNCE_MS = 250
 const NEW_TAB_COLLAPSE_DELAY_MS = 300
 const DRAG_RETRY_MS = 500
 
-async function loadSettings(): Promise<Settings> {
-  const stored = await chrome.storage.sync.get('settings')
-  return normalizeSettings(stored.settings)
-}
-
 // ----- Keeping groups in front of single tabs -----
 
 const pendingSorts = new Set<number>()
+/** Windows whose groups we're moving right now, their move events are ours */
+const sortingWindows = new Set<number>()
 let sortTimer: ReturnType<typeof setTimeout> | undefined
 
 function scheduleSort(windowId: number | undefined, delay = SORT_DEBOUNCE_MS) {
@@ -43,6 +40,7 @@ async function runPendingSorts() {
   if (!(await loadSettings()).groupsFirst) return
 
   for (const windowId of windowIds) {
+    sortingWindows.add(windowId)
     try {
       await sortWindow(windowId)
     } catch (error) {
@@ -52,8 +50,16 @@ async function runPendingSorts() {
       } else if (!String(error).includes('No window with id')) {
         console.error('Could not order tab groups:', error)
       }
+    } finally {
+      sortingWindows.delete(windowId)
     }
   }
+}
+
+/** Move events caused by our own sorting must not trigger another sort */
+function scheduleSortOnMove(windowId: number | undefined) {
+  if (windowId !== undefined && sortingWindows.has(windowId)) return
+  scheduleSort(windowId)
 }
 
 async function sortWindow(windowId: number) {
@@ -256,7 +262,9 @@ function guarded<Args extends unknown[]>(
 export function startOrganizer() {
   // Sorting: anything that can change the order of groups and tabs
   chrome.tabs.onCreated.addListener(tab => scheduleSort(tab.windowId))
-  chrome.tabs.onMoved.addListener((_id, info) => scheduleSort(info.windowId))
+  chrome.tabs.onMoved.addListener((_id, info) =>
+    scheduleSortOnMove(info.windowId),
+  )
   chrome.tabs.onAttached.addListener((_id, info) =>
     scheduleSort(info.newWindowId),
   )
@@ -264,7 +272,9 @@ export function startOrganizer() {
     if ('groupId' in changes || 'pinned' in changes) scheduleSort(tab.windowId)
   })
   chrome.tabGroups?.onCreated.addListener(group => scheduleSort(group.windowId))
-  chrome.tabGroups?.onMoved.addListener(group => scheduleSort(group.windowId))
+  chrome.tabGroups?.onMoved.addListener(group =>
+    scheduleSortOnMove(group.windowId),
+  )
 
   // Collapsing
   chrome.tabs.onCreated.addListener(guarded(onTabCreated))

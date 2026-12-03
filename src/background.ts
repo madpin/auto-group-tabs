@@ -15,7 +15,7 @@ import {
 import { GroupCreationTracker } from '@/util/group-creation-tracker'
 import { generateMatcherRegex } from '@/util/matcher-regex'
 import { GroupConfiguration, NonEmptyArray } from '@/util/types'
-import { normalizeSettings } from '@/util/settings'
+import { loadSettings } from '@/util/settings-cache'
 import { when } from '@/util/when'
 import { sortAllWindows, startOrganizer } from './organizer'
 import { startTabCounts, updateTabCounts } from './tab-counts'
@@ -731,9 +731,7 @@ watch(chromeState.tabGroups.lastUpdated, async tabGroup => {
     }
 
     const updatedGroupItem = groupsCopy.find(matchesOldGroup)!
-    const showTabCount = normalizeSettings(
-      (await chrome.storage.sync.get('settings')).settings,
-    ).showTabCount
+    const { showTabCount } = await loadSettings()
     updatedGroupItem.title = showTabCount
       ? stripTabCount(tabGroup.title ?? '')
       : (tabGroup.title ?? '')

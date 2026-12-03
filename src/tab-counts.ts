@@ -6,7 +6,7 @@
  * configurations ignores the suffix (see createGroupConfigurationMatcher).
  */
 import { createGroupConfigurationMatcher } from '@/util/group-configurations'
-import { normalizeSettings } from '@/util/settings'
+import { loadSettings } from '@/util/settings-cache'
 import { stripTabCount, withTabCount } from '@/util/tab-count'
 import { GroupConfiguration } from '@/util/types'
 
@@ -16,20 +16,17 @@ let getConfigurations: () => GroupConfiguration[] = () => []
 let timer: ReturnType<typeof setTimeout> | undefined
 
 async function applyCounts() {
-  const stored = await chrome.storage.sync.get('settings')
-  const { showTabCount: enabled, tabCountStyle } = normalizeSettings(
-    stored.settings,
-  )
+  const { showTabCount: enabled, tabCountStyle } = await loadSettings()
   const configurations = getConfigurations()
 
-  const [tabGroups, tabs] = await Promise.all([
-    chrome.tabGroups.query({}),
-    chrome.tabs.query({}),
-  ])
+  const tabGroups = await chrome.tabGroups.query({})
 
+  // Counting needs all tabs, stripping stale counts does not
   const counts = new Map<number, number>()
-  for (const tab of tabs) {
-    counts.set(tab.groupId, (counts.get(tab.groupId) ?? 0) + 1)
+  if (enabled) {
+    for (const tab of await chrome.tabs.query({})) {
+      counts.set(tab.groupId, (counts.get(tab.groupId) ?? 0) + 1)
+    }
   }
 
   for (const tabGroup of tabGroups) {
